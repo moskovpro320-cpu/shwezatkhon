@@ -1701,10 +1701,14 @@ document.addEventListener("change",async function(e){
 });
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();S.inst=e;if(S.tab==="home"||S.tab==="me")render()});
 window.addEventListener("appinstalled",function(){S.inst=null;toast(t("installed_ok"));render()});
+/* Service Worker / Cache / Registration နဲ့ဆိုင်တဲ့ error တွေကို UI မပြ – console.warn သာ */
+function isSwNoise(x){var s=String((x&&(x.message||x.reason&&x.reason.message))||x||""),n=String(x&&(x.name||x.reason&&x.reason.name)||"");
+ return /ServiceWorker|service worker|sw\.js|Failed to (update|register)|script resource|unknown error occurred when fetching the script/i.test(s)||/SecurityError|InvalidStateError/.test(n)&&/worker|scope/i.test(s)}
 function showErr(m){var b=$("#err");if(!b)return;b.style.display="block";b.textContent=m}
-window.addEventListener("error",function(e){var m=e&&e.message||"";if(!m||/^Script error\.?$/i.test(m)||/ResizeObserver loop/i.test(m))return;showErr("Error: "+m)});
+window.addEventListener("error",function(e){var m=e&&e.message||"";if(!m||/^Script error\.?$/i.test(m)||/ResizeObserver loop/i.test(m))return;if(isSwNoise(e)){try{console.warn("[SW]",m)}catch(_){}return}showErr("Error: "+m)});
 window.addEventListener("unhandledrejection",function(e){var rs=e&&e.reason,nm=rs&&rs.name,m=String(rs&&rs.message||rs||"");
  if(nm==="AbortError"||nm==="NotAllowedError"||/play\(\) request/i.test(m))return; /* ဗီဒီယို autoplay / episode ပြောင်းလိုက်လို့ ဖြစ်တဲ့ ပုံမှန်အမှား */
+ if(isSwNoise(e)){try{e.preventDefault()}catch(_){}try{console.warn("[SW]",m)}catch(_){}return}
  showErr("Error: "+m)});
 (async function boot(){
  document.documentElement.lang=S.lang;

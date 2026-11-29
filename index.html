@@ -33,17 +33,29 @@ html,body{background:#120d0b;margin:0}
    - App ကို နောက်ခံကပြန်ဖွင့်တိုင်း (visibilitychange) update စစ် */
 (function(){try{
  var auth=/[?&#](code|access_token|refresh_token|error|type)=/.test(location.search+location.hash);
- if("serviceWorker" in navigator){
-  var had=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener("controllerchange",function(){
-   if(had&&!auth&&!sessionStorage.getItem("sw_cleaned")){sessionStorage.setItem("sw_cleaned","1");location.reload()}});
-  window.addEventListener("load",function(){
-   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){
-    r.update();
-    document.addEventListener("visibilitychange",function(){if(!document.hidden){try{r.update()}catch(_){}}});
-   }).catch(function(){});
-  });
+ if(!("serviceWorker" in navigator))return;
+ var had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",function(){
+  try{if(had&&!auth&&!sessionStorage.getItem("sw_cleaned")){sessionStorage.setItem("sw_cleaned","1");location.reload()}}catch(_){}});
+ /* SW error အားလုံးကို UI မပြဘဲ console.warn နဲ့သာ */
+ function swWarn(e){try{console.warn("[SW]",e&&e.message||e)}catch(_){}}
+ /* update() ကို promise reject မထွက်အောင် လုံခြုံစွာခေါ် (offline / sw.js fetch မရတဲ့အခါ) */
+ function safeUpdate(r){
+  try{
+   if(!r||!navigator.onLine)return;
+   var p=r.update();
+   if(p&&typeof p.catch==="function")p.catch(swWarn);
+  }catch(e){swWarn(e)}
  }
+ window.addEventListener("load",function(){
+  try{
+   var reg=navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+   if(reg&&typeof reg.then==="function")reg.then(function(r){
+    safeUpdate(r);
+    document.addEventListener("visibilitychange",function(){if(!document.hidden)safeUpdate(r)});
+   }).catch(swWarn);
+  }catch(e){swWarn(e)}
+ });
 }catch(e){}})();
 </script>
 <!-- v44: CDN / Font / Video host တွေကို ကြိုချိတ် (DNS+TLS ကြိုလုပ်) – Supabase origin ကို app.js က JS နဲ့ ထပ်ထည့်ပေး -->
