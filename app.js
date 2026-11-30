@@ -296,6 +296,14 @@ async function ucmYes(){
  S.fsReq=!!u.go;await playEp(u.n,true)}
 /* ---------- pages ---------- */
 function home(){return installBar()+'<input class="search" id="q" placeholder="'+esc(t("search_ph"))+'" value="'+esc(S.q)+'"><div id="hb"></div>'}
+/* v34: ခေါင်းစဉ်ကို ၂ ကြောင်းအတွင်း "..." မပါဘဲ အပြည့်ဆန့်အောင် font-size ကို CT_MAX → CT_MIN အထိ ချုံ့ (ချုံ့ပြီးမှ မဆန့်သေးရင်သာ ဖြတ်) */
+var CT_MAX=12,CT_MIN=10.5,_ftT=0;
+function fitTitles(){
+ var l=document.querySelectorAll(".card p.ct"),i,e,f;
+ for(i=0;i<l.length;i++)l[i].style.fontSize=CT_MAX+"px";
+ for(i=0;i<l.length;i++){e=l[i];f=CT_MAX;
+  while(e.scrollHeight>e.clientHeight+1&&f>CT_MIN){f-=.5;e.style.fontSize=f+"px"}}}
+window.addEventListener("resize",function(){clearTimeout(_ftT);_ftT=setTimeout(fitTitles,150)});
 function grid(){
  var q=S.q.toLowerCase(),l=S.dr.filter(function(d){return d.t.toLowerCase().indexOf(q)>-1}),h="";
  if(!q&&l.length){var hh=heroHtml();h+=hh.html;HC.key=hh.key}
@@ -303,7 +311,7 @@ function grid(){
  h+=l.length?'<div class="grid">'+l.map(function(d,i){return card(d,S.live&&!S.noExt?!!d.hot:i<6)}).join("")+"</div>":'<div class="empty">'+t("no_match",esc(S.q))+"</div>";
  if(S.err&&!q)h+=note(t("db_err",esc(S.err)));
  if(!S.live&&!q)h+=note(SB?t("no_live_sb"):t("no_live"));
- $("#hb").innerHTML=h;heroInit()}
+ $("#hb").innerHTML=h;heroInit();fitTitles();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitles)}
 function ranks(){
  var names={hot:t("rk_hot"),"new":t("rk_new"),trend:t("rk_trend")},l=S.dr.slice();
  if(S.rank==="hot")l.sort(function(a,b){return b.v-a.v});

@@ -99,7 +99,8 @@ h3{font-size:18px;padding:0 16px 10px}
 /* v31: ခေါင်းစဉ် – သပ်သပ်ရပ်ရပ် (အများဆုံး ၂ line + ellipsis) */
 .row .info p.ct,.hslide .meta p.ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.1px;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
 /* v33: Grid ခေါင်းစဉ် – 12px / line-height 1.3 / အများဆုံး ၂ကြောင်း + ကတ်အမြင့် တူညီ */
-.card p.ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;white-space:normal;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.1px;height:2.6em;min-height:2.6em;max-height:2.6em;margin:7px 2px 3px;padding:0;color:#f6eee6;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
+/* v34: Grid ခေါင်းစဉ် – ၂ ကြောင်းအတွင်း "..." မပါ၊ စာရှည်ရင် JS (fitTitles) က 12px→10.5px ဖြည်းဖြည်းချုံ့ပြီး အပြည့်ဆန့်အောင်လုပ်၊ ကတ်အမြင့် 30px အသေ */
+.card p.ct{display:block;overflow:hidden;text-overflow:clip;white-space:normal;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:0;height:30px;min-height:30px;max-height:30px;margin:7px 2px 3px;padding:0;color:#f6eee6;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
 .card .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:11px;line-height:1.35;height:2.7em;min-height:2.7em;margin:0 2px;padding:0;overflow-wrap:anywhere}
 .row .info p.ct{font-size:14.5px;line-height:1.6;margin:0 0 3px;color:#f6eee6}
 .hslide .meta p.ct{font-size:20px;line-height:1.55;margin:3px 0 4px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
@@ -440,7 +441,7 @@ nav button.on svg{fill:rgba(227,183,101,.3)}
 <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script>window.supabase||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.45.4/umd/supabase.min.js"><\/script>')</script>
 <script src="i18n.js?v=37"></script>
-<script src="app.js?v=48"></script>
+<script src="app.js?v=49"></script>
 
 <script>
 /* v25: Netlify badge ဖျောက် (ပေါ့ပါးတဲ့ ပုံစံ)
