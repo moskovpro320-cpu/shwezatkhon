@@ -90,16 +90,17 @@ label.chip{position:relative;overflow:hidden;display:inline-block}
 .hero .meta{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(transparent,rgba(10,6,4,.92))}
 .hero h2{font-size:22px;line-height:1.5}
 h3{font-size:18px;padding:0 16px 10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px 20px}
-.card{cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:0 16px 20px;align-items:stretch}
+.card{cursor:pointer;min-width:0;display:flex;flex-direction:column}
 .poster{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px}
 .poster b{font-weight:700;font-size:13px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .tag{position:absolute;top:6px;right:6px;background:var(--coral);font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px}
 .card p{font-size:13px;margin-top:6px}
 /* v31: ခေါင်းစဉ် – သပ်သပ်ရပ်ရပ် (အများဆုံး ၂ line + ellipsis) */
-.card p.ct,.row .info p.ct,.hslide .meta p.ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.1px;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
-.card p.ct{font-size:13.5px;line-height:1.6;min-height:3.2em;max-height:3.2em;margin:8px 2px 2px;color:#f6eee6}
-.card .sub{color:var(--mute);font-size:11.5px;line-height:1.5;margin:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .info p.ct,.hslide .meta p.ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.1px;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
+/* v32: Grid ခေါင်းစဉ် အပြည့်အစုံ ပြ – clamp / ellipsis / overflow hidden မရှိ */
+.card p.ct{display:block;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;line-clamp:unset;max-height:none;min-height:0;white-space:normal;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-size:13px;font-weight:700;line-height:1.7;letter-spacing:.1px;margin:8px 2px 4px;padding:0;color:#f6eee6;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
+.card .sub{color:var(--mute);font-size:11.5px;line-height:1.55;margin:auto 2px 0;padding-top:2px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 .row .info p.ct{font-size:14.5px;line-height:1.6;margin:0 0 3px;color:#f6eee6}
 .hslide .meta p.ct{font-size:20px;line-height:1.55;margin:3px 0 4px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
 .card .poster{padding:0}
@@ -439,7 +440,7 @@ nav button.on svg{fill:rgba(227,183,101,.3)}
 <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script>window.supabase||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.45.4/umd/supabase.min.js"><\/script>')</script>
 <script src="i18n.js?v=37"></script>
-<script src="app.js?v=46"></script>
+<script src="app.js?v=47"></script>
 
 <script>
 /* v25: Netlify badge ဖျောက် (ပေါ့ပါးတဲ့ ပုံစံ)
