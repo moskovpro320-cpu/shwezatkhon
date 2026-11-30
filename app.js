@@ -69,7 +69,7 @@ var ICO={
  dl:svgI('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',20),
  search:svgI('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',18)};
 function mkClient(k){return window.supabase.createClient(C.SUPABASE_URL,k,{auth:{flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storage:window.localStorage}})}
-var SAMPLE=[["အစားထိုးမေမေ","ပျော်ရွှင်စရာ","#7a3b2e","#d9a066"],["မသန်စွမ်းသူဌေးကြီးနဲ့ လက်ထပ်ခြင်း","အချစ်ဇာတ်လမ်း","#3a2a5a","#c06a8a"],["သူ့ရဲ့ သီးသန့်လူနာ","ချစ်ခြင်းမေတ္တာ","#1f3a4a","#c97b5a"],["အစားထိုးသတို့သမီး","ပြန်လည်ရှင်သန်ခြင်း","#5a2a2a","#e0b15a"],["မာဖီးယားထဲ လျှို့ဝှက်စုံထောက်","ထိတ်လန့်ဖွယ်","#14262a","#5aa89a"],["အမွေစားသမီး နိုးထလာခြင်း","စိတ်ကူးယဉ်","#1d3b4f","#e3b765"]].map(function(x,i){return{id:"s"+(i+1),t:x[0],g:x[1],eps:20,a:x[2],b:x[3],v:(9-i)*100000,vids:{},price:30,free:10,cover:null,cp:null}});
+var SAMPLE=[["အစားထိုးမေမေ","ပျော်ရွှင်စရာ","#7a3b2e","#d9a066"],["မသန်စွမ်းသူဌေးကြီးနဲ့ လက်ထပ်ခြင်း","အချစ်ဇာတ်လမ်း","#3a2a5a","#c06a8a"],["သူ့ရဲ့ သီးသန့်လူနာ","ချစ်ခြင်းမေတ္တာ","#1f3a4a","#c97b5a"],["အစားထိုးသတို့သမီး","ပြန်လည်ရှင်သန်ခြင်း","#5a2a2a","#e0b15a"],["မာဖီးယားထဲ လျှို့ဝှက်စုံထောက်","ထိတ်လန့်ဖွယ်","#14262a","#5aa89a"],["အမွေစားသမီး နိုးထလာခြင်း","စိတ်ကူးယဉ်","#1d3b4f","#e3b765"]].map(function(x,i){return{id:"s"+(i+1),t:x[0],g:x[1],eps:20,a:x[2],b:x[3],v:(9-i)*100000,vids:{},price:30,free:10,cover:null,cp:null}}).reverse();
 function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
 var S={peers:{},chat:null,chatUn:0,inbox:null,noRep:false,noChat:false,tab:"home",rank:"hot",q:"",me:null,dr:SAMPLE,live:false,sel:null,ep:0,mode:"login",fp:null,recov:false,dash:false,creatorDash:false,creatorData:null,creatorFiles:{},cc:{},lang:lget("zlang")==="en"?"en":"my",spd:parseFloat(lget("zsp"))||1,inst:null,key:"",list:ls("zl",[]),un:{}};
@@ -224,8 +224,8 @@ function parseViews(x){var m=String(x==null?"":x).replace(/[,\s_]/g,"").match(/^
 function likeBtn(d){return isVE()?'<button class="ledit" type="button" data-a="editlikes" data-v="'+esc(d.id)+'" aria-label="Edit likes" title="Edit likes">♥ '+fmt(d.lk||0)+' ✎</button>':""}
 function likeIcon(d){return isVE()?'<button class="lpen" type="button" data-a="editlikes" data-v="'+esc(d.id)+'" aria-label="Edit likes" title="Edit likes">✎</button>':""}
 function poster(d,tag){var lz=!!d.cover;return'<div class="poster'+(lz?" lz":"")+'" style="'+(lz?"background-color:"+col(d.a,"#3a2a5a")+";background-size:cover;background-position:center":bg(d))+'"'+(lz?' data-u="'+esc(cldImg(d.cover,400))+'"':"")+'>'+(tag?'<span class="tag">Hot</span>':"")+"</div>"}
-function card(d,tag){return'<div class="card" data-a="open" data-v="'+esc(d.id)+'"><div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"+'<p class="ct">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div>"}
-function row(d,n){var tag=S.live&&!S.noExt?!!d.hot:false,adm=likeBtn(d)+editBtn(d);return'<div class="row" data-a="open" data-v="'+esc(d.id)+'">'+(n?'<span class="rank">'+n+"</span>":"")+'<div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span></div>"+'<div class="info"><p class="ct">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div>"+(adm?'<div class="racts">'+adm+"</div>":"")+"</div></div>"}
+function card(d,tag){return'<div class="card" data-a="open" data-v="'+esc(d.id)+'"><div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"+'<p class="ct" title="'+esc(d.t)+'">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div>"}
+function row(d,n){var tag=S.live&&!S.noExt?!!d.hot:false,adm=likeBtn(d)+editBtn(d);return'<div class="row" data-a="open" data-v="'+esc(d.id)+'">'+(n?'<span class="rank">'+n+"</span>":"")+'<div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span></div>"+'<div class="info"><p class="ct" title="'+esc(d.t)+'">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div>"+(adm?'<div class="racts">'+adm+"</div>":"")+"</div></div>"}
 function note(x){return'<p class="note">'+x+"</p>"}
 var GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 function h3(x,big){return'<h3 class="serif"'+(big?' style="font-size:24px"':"")+">"+x+"</h3>"}
@@ -245,7 +245,7 @@ function heroHtml(){
   var pic=d.cover?'<img class="hpic" alt="" loading="'+(i?"lazy":"eager")+'" decoding="async" src="'+esc(cldImg(d.cover,720))+'" onerror="this.style.display=\'none\'">':"";
   var fb="background:linear-gradient(160deg,"+col(d.a,"#3a2a5a")+","+col(d.b,"#c06a8a")+" 150%)";
     // x.v (ဒီတစ်ပတ် view) အစား d.v (စုစုပေါင်း view) ကို သုံးထားသည်
-  h+='<div class="hslide" data-a="open" data-v="'+esc(d.id)+'" style="'+fb+'">'+pic+'<div class="hshade"></div><span class="hrk">#'+(i+1)+' TOP</span>'+editBtn(d)+'<div class="meta"><span class="vv">▶ '+fmt(d.v||0)+'</span><p class="ct">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div></div>";
+  h+='<div class="hslide" data-a="open" data-v="'+esc(d.id)+'" style="'+fb+'">'+pic+'<div class="hshade"></div><span class="hrk">#'+(i+1)+' TOP</span>'+editBtn(d)+'<div class="meta"><span class="vv">▶ '+fmt(d.v||0)+'</span><p class="ct" title="'+esc(d.t)+'">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div></div>";
  });
  h+='</div><div class="hdots" id="hdots">'+p.l.map(function(x,i){return'<button class="hdot'+(i===0?" on":"")+'" data-a="hgo" data-v="'+i+'" aria-label="'+(i+1)+'"></button>'}).join("")+"</div></div>";
  return{html:h,key:p.mode+":"+p.l.map(function(x){return x.d.id}).join(",")}}
@@ -307,8 +307,8 @@ function grid(){
 function ranks(){
  var names={hot:t("rk_hot"),"new":t("rk_new"),trend:t("rk_trend")},l=S.dr.slice();
  if(S.rank==="hot")l.sort(function(a,b){return b.v-a.v});
- else if(S.rank==="new")l.reverse();
- else l=l.slice(-10).sort(function(a,b){return b.v-a.v});
+ else if(S.rank==="new")l=l.slice();
+ else l=l.slice(0,10).sort(function(a,b){return b.v-a.v}); /* trend = အသစ်ဆုံး ၁၀ ခုအနက် view အများဆုံး */
  return h3(t("rank_title"),1)+'<div class="chips">'+Object.keys(names).map(function(k){return'<button class="chip '+(S.rank===k?"on":"")+'" data-a="rank" data-v="'+k+'">'+names[k]+"</button>"}).join("")+"</div>"+l.map(function(d,i){return row(d,i+1)}).join("")}
 function mylist(){
  var l=S.dr.filter(function(d){return S.list.indexOf(String(d.id))>-1});
@@ -1009,7 +1009,10 @@ async function loadDr(){
  var base="id,title,genre,eps,color_a,color_b,views,cover_path,price,free_eps,owner_id,episodes(n)";
  var V=[[1,1,1],[1,1,0],[1,0,0],[0,1,0],[0,0,0]],r;
  for(var vi=0;vi<V.length;vi++){
-  r=await SB.from("dramas").select(base+(V[vi][0]?",description,is_hot":"")+(V[vi][1]?",likes_count,comments_count":"")+(V[vi][2]?",likes_override":"")).order("id");
+  var q0=SB.from("dramas").select(base+(V[vi][0]?",description,is_hot":"")+(V[vi][1]?",likes_count,comments_count":"")+(V[vi][2]?",likes_override":""));
+   /* v31: အသစ်ဆုံး အပေါ်ဆုံး – created_at DESC (null အောက်ဆုံး) ပြီးမှ id DESC; created_at မရှိရင် id DESC သို့ fallback */
+   r=await(S.ordFb?q0.order("id",{ascending:false}):q0.order("created_at",{ascending:false,nullsFirst:false}).order("id",{ascending:false}));
+   if(r.error&&!S.ordFb&&/created_at/i.test(r.error.message||"")){S.ordFb=1;vi--;continue}
   if(!r.error){S.noExt=!V[vi][0];S.noSoc=!V[vi][1];S.noLk=!V[vi][2];break}
   if(!/likes_count|comments_count|likes_override|description|is_hot|column/i.test(r.error.message||""))break}
  S.err=r.error?r.error.message:"";
