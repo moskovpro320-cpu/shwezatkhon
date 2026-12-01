@@ -33,38 +33,19 @@ html,body{background:#120d0b;margin:0}
    - App ကို နောက်ခံကပြန်ဖွင့်တိုင်း (visibilitychange) update စစ် */
 (function(){try{
  var auth=/[?&#](code|access_token|refresh_token|error|type)=/.test(location.search+location.hash);
- if(!("serviceWorker" in navigator))return;
- var had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener("controllerchange",function(){
-  try{if(had&&!auth&&!sessionStorage.getItem("sw_cleaned")){sessionStorage.setItem("sw_cleaned","1");location.reload()}}catch(_){}});
- /* SW error အားလုံးကို UI မပြဘဲ console.warn နဲ့သာ */
- function swWarn(e){try{console.warn("[SW]",e&&e.message||e)}catch(_){}}
- /* update() ကို promise reject မထွက်အောင် လုံခြုံစွာခေါ် (offline / sw.js fetch မရတဲ့အခါ) */
- function safeUpdate(r){
-  try{
-   if(!r||!navigator.onLine)return;
-   var p=r.update();
-   if(p&&typeof p.catch==="function")p.catch(swWarn);
-  }catch(e){swWarn(e)}
+ if("serviceWorker" in navigator){
+  var had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+   if(had&&!auth&&!sessionStorage.getItem("sw_cleaned")){sessionStorage.setItem("sw_cleaned","1");location.reload()}});
+  window.addEventListener("load",function(){
+   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){
+    r.update();
+    document.addEventListener("visibilitychange",function(){if(!document.hidden){try{r.update()}catch(_){}}});
+   }).catch(function(){});
+  });
  }
- window.addEventListener("load",function(){
-  try{
-   var reg=navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
-   if(reg&&typeof reg.then==="function")reg.then(function(r){
-    safeUpdate(r);
-    document.addEventListener("visibilitychange",function(){if(!document.hidden)safeUpdate(r)});
-   }).catch(swWarn);
-  }catch(e){swWarn(e)}
- });
 }catch(e){}})();
 </script>
-<!-- v44: CDN / Font / Video host တွေကို ကြိုချိတ် (DNS+TLS ကြိုလုပ်) – Supabase origin ကို app.js က JS နဲ့ ထပ်ထည့်ပေး -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://ohvhmwcdyliviktixlxt.supabase.co" crossorigin>
-<link rel="dns-prefetch" href="https://res.cloudinary.com">
 <link rel="manifest" href="manifest.json?v=25">
 <meta name="theme-color" content="#120d0b">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -90,20 +71,13 @@ label.chip{position:relative;overflow:hidden;display:inline-block}
 .hero .meta{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(transparent,rgba(10,6,4,.92))}
 .hero h2{font-size:22px;line-height:1.5}
 h3{font-size:18px;padding:0 16px 10px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:0 16px 20px;align-items:stretch}
-.card{cursor:pointer;min-width:0;display:flex;flex-direction:column;align-self:start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px 20px}
+.card{cursor:pointer}
 .poster{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px}
 .poster b{font-weight:700;font-size:13px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .tag{position:absolute;top:6px;right:6px;background:var(--coral);font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px}
-.card p{font-size:13px;margin-top:6px}
-/* v31: ခေါင်းစဉ် – သပ်သပ်ရပ်ရပ် (အများဆုံး ၂ line + ellipsis) */
-.row .info p.ct,.hslide .meta p.ct{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:.1px;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
-/* v33: Grid ခေါင်းစဉ် – 12px / line-height 1.3 / အများဆုံး ၂ကြောင်း + ကတ်အမြင့် တူညီ */
-/* v34: Grid ခေါင်းစဉ် – ၂ ကြောင်းအတွင်း "..." မပါ၊ စာရှည်ရင် JS (fitTitles) က 12px→10.5px ဖြည်းဖြည်းချုံ့ပြီး အပြည့်ဆန့်အောင်လုပ်၊ ကတ်အမြင့် 30px အသေ */
-.card p.ct{display:block;overflow:hidden;text-overflow:clip;white-space:normal;font-family:"Noto Sans Myanmar","Myanmar Text",Inter,system-ui,sans-serif;font-size:12px;font-weight:700;line-height:1.25;letter-spacing:0;height:30px;min-height:30px;max-height:30px;margin:7px 2px 3px;padding:0;color:#f6eee6;word-break:normal;overflow-wrap:anywhere;line-break:auto;text-wrap:pretty}
-.card .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:11px;line-height:1.35;height:2.7em;min-height:2.7em;margin:0 2px;padding:0;overflow-wrap:anywhere}
-.row .info p.ct{font-size:14.5px;line-height:1.6;margin:0 0 3px;color:#f6eee6}
-.hslide .meta p.ct{font-size:20px;line-height:1.55;margin:3px 0 4px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.card p{font-size:13px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+.card p.ct{font-weight:600;line-height:1.45;min-height:2.9em;word-break:break-word;overflow-wrap:anywhere}
 .card .poster{padding:0}
 .row{display:flex;gap:12px;align-items:center;margin:0 16px 10px;background:var(--panel);border-radius:14px;padding:10px;cursor:pointer}
 .row .poster{width:62px;flex:none;aspect-ratio:3/4;padding:4px}.row .poster b{display:none}
@@ -155,14 +129,7 @@ nav button.on{color:var(--gold)}
 .prof{display:flex;gap:14px;align-items:center;padding:8px 16px 18px}
 .av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--coral));display:flex;align-items:center;justify-content:center;font-size:26px;color:#1a1210}
 .player video{width:100%;height:100%;border-radius:14px;background:#000;object-fit:cover;display:block}.player video:fullscreen{object-fit:contain}.player video:-webkit-full-screen{object-fit:contain}
-.player.v{padding:0;position:relative;contain:layout paint}
-/* v31 perf */
-.row{content-visibility:auto;contain-intrinsic-size:auto 104px}
-.poster.lz{transition:background-color .2s}
-.player video{will-change:transform;transform:translateZ(0)}
-.vspin{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--gold);z-index:3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s ease .3s,visibility 0s linear .5s}
-.vspin.on{opacity:1;visibility:visible;animation:vspin .8s linear infinite;transition:opacity .2s ease .3s,visibility 0s}
-@keyframes vspin{to{transform:rotate(360deg)}}
+.player.v{padding:0}
 .ep.cur{outline:2px solid var(--gold)}.ep.has{color:var(--gold)}
 .in{display:block;width:calc(100% - 32px);margin:0 16px 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit}
 #err{display:none;background:#7a1f1f;color:#fff;padding:8px 14px;font-size:13px}
@@ -422,6 +389,32 @@ nav button.on svg{fill:rgba(227,183,101,.3)}
 .imgsv:active{background:rgba(255,255,255,.28)}
 .imgsv:disabled{opacity:.55}
 .imgv img{max-height:calc(100% - 90px)}
+/* ===== v44: Login Gate Modal + ကျပ် Wallet ===== */
+.lgm{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:10001;display:none;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+.lgm.open{display:flex;animation:ucmf .18s ease-out}
+.lgmb{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;width:100%;max-width:380px;max-height:100%;overflow-y:auto;padding:22px 0 10px;margin:auto;box-shadow:0 18px 50px rgba(0,0,0,.55);animation:ucmp .2s ease-out}
+.lgmt{font-size:19px;line-height:1.6;font-weight:700;padding:0 52px 4px 16px;margin:0}
+.lgms{padding:0 16px;margin:0 0 2px;color:var(--gold);font-size:13.5px;font-weight:600;line-height:1.5;word-break:break-word}
+.lgmn{padding:0 16px 12px;margin:0;color:var(--mute);font-size:13px;line-height:1.6}
+.lgmx{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.kyc{padding:14px}
+.kyb{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.kyb span{color:var(--mute);font-size:13px}
+.kyb strong{color:var(--gold);font-size:24px}
+.kyb small{font-size:13px;color:var(--mute);font-weight:600}
+.kybar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.kybar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--coral));transition:width .4s}
+.kyd{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.kyday{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center}
+.kyday strong{display:block;color:var(--gold);font-size:14px}
+.kyday span{font-size:11px;color:var(--mute)}
+.kyday.on{border-color:var(--gold);background:#2a1c12}
+.kyday.on span{color:var(--gold)}
+.kyops{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.kyops .chip{flex:1 1 calc(50% - 8px);text-align:center;font-weight:600}
+.kyops .chip:disabled,.in:disabled{opacity:.45;cursor:not-allowed}
+.kyh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 16px 8px;padding:10px 12px;font-size:13px}
+.kyh small{display:block;color:var(--mute);font-size:11.5px}
 </style>
 </head>
 <body>
@@ -441,7 +434,7 @@ nav button.on svg{fill:rgba(227,183,101,.3)}
 <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script>window.supabase||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.45.4/umd/supabase.min.js"><\/script>')</script>
 <script src="i18n.js?v=37"></script>
-<script src="app.js?v=49"></script>
+<script src="app.js?v=44"></script>
 
 <script>
 /* v25: Netlify badge ဖျောက် (ပေါ့ပါးတဲ့ ပုံစံ)

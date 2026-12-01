@@ -51,6 +51,29 @@ en:{n_chat:"Chat",cm_reply:"Reply",cm_replying:"Replying to {0}",cm_view_rep:"Vi
  ch_title:"Chat",ch_search_ph:"Find people by name (min. 2 letters)",ch_login:"Log in to chat",ch_none:"No conversations yet – search above or tap a name in the comments",
  ch_ph:"Type a message...",ch_send:"Send",ch_empty:"Say hi 👋",ch_you:"You: ",ch_need_sql:"Run supabase-v41-reply-chat.sql in Supabase first",ch_nores:"No one found",ch_self:"You can’t chat with yourself",ch_fast:"Sending too fast – wait a moment",ch_fail:"Couldn’t send: {0}",ch_loading:"Please wait...",ch_chat_tip:"Tap to chat",ch_photo:"📷 Photo",ch_photo_btn:"Send a photo",ch_photo_exp:"This photo was deleted after 7 days",ch_photo_note:"Photos are deleted automatically after 7 days",ch_days_left:"{0}d left",ch_sending_img:"Sending photo...",ch_img_big:"Photo too large (max 25MB)",ch_need_sql2:"Run supabase-v42-chat-photos.sql in Supabase first",ch_seen:"Seen",ch_close:"Close",ch_save:"Save to phone",ch_saved:"✅ Photo saved",ch_save_fail:"Couldn’t save – press and hold the photo to save it"}};
 ["my","en"].forEach(function(l){I18N[l]=I18N[l]||{};for(var k in A[l])I18N[l][k]=A[l][k]})})();
+/* v44: Login Gate + နေ့စဉ် ကျပ် ၂၀၀ / ဖုန်းဘေ စာသားများ */
+(function(){var A={
+my:{gt_title:"ဗီဒီယိုကြည့်ရန် Login ဝင်ပါ",gt_sub:"အကောင့်မရှိသေးရင် အခမဲ့ ဖွင့်လိုက်ပါ – ပြီးတာနဲ့ ခုနှိပ်ခဲ့တဲ့ ဗီဒီယိုကို အလိုအလျောက် ဆက်ဖွင့်ပေးပါမယ်",
+ ky_title:"💰 နေ့စဉ် ကျပ် ၂၀၀ ဆု",ky_bal:"စုမိငွေ",ky_unit:"ကျပ်",ky_day_n:"ရက် {0}",
+ ky_claim:"ကျပ် {0} ယူမယ်",ky_claimed:"ဒီနေ့ ယူပြီးပါပြီ – မနက်ဖြန် ပြန်လာပါ",ky_gain:"ကျပ် {0} ရပါပြီ 🎉",
+ ky_need:"နောက်ထပ် {0} ရက် ယူရင် ကျပ် ၁,၀၀၀ ပြည့်ပြီး ဖုန်းဘေ ထုတ်လို့ရပါပြီ",ky_full:"🎉 ကျပ် ၁,၀၀၀ ပြည့်ပါပြီ – ဖုန်းဘေ ထုတ်ယူနိုင်ပါပြီ",
+ ky_wd_title:"📱 ဖုန်းဘေ ထုတ်ယူရန်",ky_phone_ph:"ဖုန်းနံပါတ် (ဥပမာ 09xxxxxxxxx)",ky_wd_btn:"ကျပ် {0} ဖုန်းဘေ ထုတ်မယ်",
+ ky_need_op:"ဖုန်းကုမ္ပဏီ (MPT / ATOM / U9 / Mytel) ရွေးပါ",ky_bad_phone:"ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ (09 နဲ့ စရမယ်)",
+ ky_wd_q:"{0} ({1}) သို့ ကျပ် {2} တန် ဖုန်းဘေ ထုတ်ယူမှာ သေချာပါသလား?",ky_wd_ok:"ထုတ်ယူမှု တင်ပြီးပါပြီ ✅ စစ်ဆေးပြီး ဖုန်းဘေ ပို့ပေးပါမယ်",
+ ky_hist:"ထုတ်ယူမှု မှတ်တမ်း",ky_st_pending:"⏳ စောင့်ဆိုင်းဆဲ",ky_st_paid:"✅ ပေးပြီး",ky_st_rejected:"❌ ပယ်ချ (ပြန်အမ်းပြီး)",
+ ky_done:"ဒီနေ့အတွက် ယူပြီးသားပါ",ky_need_sql:"supabase-v44-kyat-wallet.sql ကို Supabase မှာ အရင် Run ပါ",ky_retry:"ပြန်ကြိုးစားမယ်",
+ ky_note:"တစ်ရက် ၁ ကြိမ် (မြန်မာစံတော်ချိန် သန်းခေါင်ယံမှာ ပြန်စ) · ကျပ် ၁,၀၀၀ ပြည့်ရင် ထုတ်ယူနိုင် · ထုတ်ပြီးရင် လက်ကျန်ကို ဆက်စုလို့ရ"},
+en:{gt_title:"Log in to watch",gt_sub:"No account yet? Sign up free – the video you tapped will open automatically afterwards",
+ ky_title:"💰 Daily 200 Kyat reward",ky_bal:"Saved",ky_unit:"Kyat",ky_day_n:"Day {0}",
+ ky_claim:"Claim {0} Kyat",ky_claimed:"Claimed today – come back tomorrow",ky_gain:"+{0} Kyat 🎉",
+ ky_need:"Claim {0} more day(s) to reach 1,000 Kyat and withdraw phone credit",ky_full:"🎉 You have 1,000 Kyat – you can withdraw phone credit now",
+ ky_wd_title:"📱 Withdraw phone credit",ky_phone_ph:"Phone number (e.g. 09xxxxxxxxx)",ky_wd_btn:"Withdraw {0} Kyat credit",
+ ky_need_op:"Choose an operator (MPT / ATOM / U9 / Mytel)",ky_bad_phone:"Enter a valid phone number (must start with 09)",
+ ky_wd_q:"Withdraw {2} Kyat of credit to {0} ({1})?",ky_wd_ok:"Request sent ✅ We will review it and send your credit",
+ ky_hist:"Withdrawal history",ky_st_pending:"⏳ Pending",ky_st_paid:"✅ Paid",ky_st_rejected:"❌ Rejected (refunded)",
+ ky_done:"Already claimed today",ky_need_sql:"Run supabase-v44-kyat-wallet.sql in Supabase first",ky_retry:"Retry",
+ ky_note:"Once per day (resets at midnight Myanmar time) · withdraw at 1,000 Kyat · the remaining balance keeps growing after a withdrawal"}};
+["my","en"].forEach(function(l){I18N[l]=I18N[l]||{};for(var k in A[l])I18N[l][k]=A[l][k]})})();
 var NAV={hd:0,nb:0,nr:0};
 var BOOT={qs:new URLSearchParams(location.search),hs:new URLSearchParams((location.hash||"").replace(/^#/,"")),hash:location.hash||"",search:location.search||""};
 var BUCKET=C.BUCKET||"shwezat-media",MAXMB=C.MAXMB||50;
@@ -69,10 +92,10 @@ var ICO={
  dl:svgI('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',20),
  search:svgI('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',18)};
 function mkClient(k){return window.supabase.createClient(C.SUPABASE_URL,k,{auth:{flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storage:window.localStorage}})}
-var SAMPLE=[["အစားထိုးမေမေ","ပျော်ရွှင်စရာ","#7a3b2e","#d9a066"],["မသန်စွမ်းသူဌေးကြီးနဲ့ လက်ထပ်ခြင်း","အချစ်ဇာတ်လမ်း","#3a2a5a","#c06a8a"],["သူ့ရဲ့ သီးသန့်လူနာ","ချစ်ခြင်းမေတ္တာ","#1f3a4a","#c97b5a"],["အစားထိုးသတို့သမီး","ပြန်လည်ရှင်သန်ခြင်း","#5a2a2a","#e0b15a"],["မာဖီးယားထဲ လျှို့ဝှက်စုံထောက်","ထိတ်လန့်ဖွယ်","#14262a","#5aa89a"],["အမွေစားသမီး နိုးထလာခြင်း","စိတ်ကူးယဉ်","#1d3b4f","#e3b765"]].map(function(x,i){return{id:"s"+(i+1),t:x[0],g:x[1],eps:20,a:x[2],b:x[3],v:(9-i)*100000,vids:{},price:30,free:10,cover:null,cp:null}}).reverse();
+var SAMPLE=[["အစားထိုးမေမေ","ပျော်ရွှင်စရာ","#7a3b2e","#d9a066"],["မသန်စွမ်းသူဌေးကြီးနဲ့ လက်ထပ်ခြင်း","အချစ်ဇာတ်လမ်း","#3a2a5a","#c06a8a"],["သူ့ရဲ့ သီးသန့်လူနာ","ချစ်ခြင်းမေတ္တာ","#1f3a4a","#c97b5a"],["အစားထိုးသတို့သမီး","ပြန်လည်ရှင်သန်ခြင်း","#5a2a2a","#e0b15a"],["မာဖီးယားထဲ လျှို့ဝှက်စုံထောက်","ထိတ်လန့်ဖွယ်","#14262a","#5aa89a"],["အမွေစားသမီး နိုးထလာခြင်း","စိတ်ကူးယဉ်","#1d3b4f","#e3b765"]].map(function(x,i){return{id:"s"+(i+1),t:x[0],g:x[1],eps:20,a:x[2],b:x[3],v:(9-i)*100000,vids:{},price:30,free:10,cover:null,cp:null}});
 function ls(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
-var S={peers:{},chat:null,chatUn:0,inbox:null,noRep:false,noChat:false,tab:"home",rank:"hot",q:"",me:null,dr:SAMPLE,live:false,sel:null,ep:0,mode:"login",fp:null,recov:false,dash:false,creatorDash:false,creatorData:null,creatorFiles:{},cc:{},lang:lget("zlang")==="en"?"en":"my",spd:parseFloat(lget("zsp"))||1,inst:null,key:"",list:ls("zl",[]),un:{}};
+var S={peers:{},chat:null,chatUn:0,inbox:null,noRep:false,noChat:false,tab:"home",rank:"hot",q:"",me:null,dr:SAMPLE,live:false,sel:null,ep:0,mode:"login",fp:null,recov:false,dash:false,creatorDash:false,creatorData:null,creatorFiles:{},cc:{},lang:lget("zlang")==="en"?"en":"my",spd:parseFloat(lget("zsp"))||1,inst:null,key:"",list:ls("zl",[]),un:{},pend:null,pendTap:false,gmode:"login",kw:null,kwBusy:false,authDone:false};
 function t(k){var d=I18N[S.lang]||I18N.my,s=d[k];if(s==null)s=I18N.my[k];if(s==null)s=k;for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -85,65 +108,11 @@ function find(id){for(var i=0;i<S.dr.length;i++)if(String(S.dr[i].id)===String(i
 function isAdm(){return !!(SB&&S.me&&S.me.is_admin)}
 function col(c,d){return /^#[0-9a-f]{3,8}$/i.test(c||"")?c:d}
 function bg(d){
- if(d.cover)return"background-color:"+col(d.a,"#3a2a5a")+";background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,6,4,.85)),url('"+encodeURI(cldImg(d.cover,400)).replace(/['()]/g,escape)+"');background-size:cover;background-position:center";
+ if(d.cover)return"background-color:"+col(d.a,"#3a2a5a")+";background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,6,4,.85)),url('"+encodeURI(d.cover).replace(/['()]/g,escape)+"');background-size:cover;background-position:center";
  return"background:linear-gradient(160deg,"+col(d.a,"#3a2a5a")+","+col(d.b,"#c06a8a")+" 150%)"}
 function isVip(){return!!(S.me&&S.me.is_vip)}
 function locked(d,n){return!(isAdm()||isVip()||d.price<=0||n<=d.free||S.un[d.id+"_"+n])}
 function pubUrl(p){return p?(/^https?:/i.test(p)?p:SB.storage.from(BUCKET).getPublicUrl(p).data.publicUrl):null}
-/* ===== v31: Performance – Cloudinary ပေါ့ပေါ့ပါးပါး URL၊ နောက်အပိုင်း Preload၊ Buffer Spinner၊ Auto-quality၊ Lazy Cover ===== */
-var NET={slow:function(){try{var c=navigator.connection;return!!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))}catch(e){return false}}};
-/* Video: 720p H.264 + AAC (လိုင်းနှေးရင် 480p)။ Cloudinary မဟုတ်တဲ့ လင့်ခ်ကို မထိ */
-function cldVid(u,w){var m=/^(https:\/\/res\.cloudinary\.com\/[^\/]+\/video\/upload\/)(v\d+\/.+)$/.exec(String(u||""));
- if(!m)return u;return m[1]+"vc_h264,ac_aac,q_auto,w_"+(w||720)+",c_limit/"+m[2].replace(/\.[a-z0-9]{2,4}(\?.*)?$/i,".mp4")}
-/* Cover: f_auto (WebP/AVIF) + q_auto + အရွယ်ချုံ့ */
-function cldImg(u,w){var m=/^(https:\/\/res\.cloudinary\.com\/[^\/]+\/image\/upload\/)(v\d+\/.+)$/.exec(String(u||""));
- if(!m)return u;return m[1]+"f_auto,q_auto,w_"+(w||400)+",c_limit/"+m[2]}
-function QW(){var z=0;try{z=+sessionStorage.getItem("zq")||0}catch(e){}return z||(NET.slow()?480:720)}
-function ZQ(w){try{sessionStorage.setItem("zq",String(w))}catch(e){}}
-/* --- နောက်အပိုင်း (n+1) ကို နောက်ကွယ်ကနေ ကြိုဆွဲ → Swipe/Auto-next လုပ်ရင် ချက်ချင်းပြေး --- */
-var PRE={k:"",v:null,id:0};
-function preDrop(){PRE.id++;var v=PRE.v;PRE.k="";PRE.v=null;if(v){try{v.removeAttribute("src");v.load()}catch(e){}}}
-function preTake(k){if(PRE.k!==k||!PRE.v)return null;var v=PRE.v;PRE.k="";PRE.v=null;return v}
-async function preNext(d,n){
- if(NET.slow()||document.hidden)return;
- var nx=n+1;if(nx>d.eps||!d.vids[nx]||locked(d,nx))return;   /* Coin လိုတဲ့ အပိုင်းကို ဘယ်တော့မှ ကြိုမဆွဲ */
- var k=vkey(d,nx);if(PRE.k===k)return;
- var id=++PRE.id,info=await epUrl(d,nx);
- if(id!==PRE.id||!info||!info.url||S.ep!==n||find(S.sel)!==d||!sheetOpen())return;
- var old=PRE.v;if(old){try{old.removeAttribute("src");old.load()}catch(e){}}
- var v=document.createElement("video");v.preload="auto";v.playsInline=true;v.setAttribute("playsinline","");
- v.src=cldVid(info.url,QW());try{v.load()}catch(e){}
- PRE.k=k;PRE.v=v}
-/* --- Buffer spinner + လိုင်းနှေးရင် 480p သို့ အလိုအလျောက်ဆင်း + နောက်အပိုင်း Preload စတင် --- */
-function bufWire(v,sp,d,n,u0){
- var st=[],dn=0,pn=0;
- function show(){sp.classList.add("on")}function hide(){sp.classList.remove("on")}
- function go(){if(pn)return;pn=1;preNext(d,n)}
- v.addEventListener("loadstart",show);
- v.addEventListener("waiting",function(){
-  show();var now=Date.now();st=st.filter(function(x){return now-x<25000});st.push(now);
-  if(st.length>=3&&!dn&&QW()>480&&u0!==v.getAttribute("src")){
-   dn=1;var ct=v.currentTime||0,pl=!v.paused;ZQ(480);v.src=cldVid(u0,480);
-   v.addEventListener("loadedmetadata",function f(){v.removeEventListener("loadedmetadata",f);
-    if(ct>1)try{v.currentTime=ct}catch(e){}
-    if(pl){var q=v.play();if(q&&q.catch)q.catch(function(){})}});
-   toast(S.lang==="en"?"Slow network – switched to lower quality":"လိုင်းနှေးနေလို့ ရုပ်ထွက်ကို လျှော့လိုက်ပါပြီ")}});
- ["playing","canplay","pause","ended","error"].forEach(function(e){v.addEventListener(e,hide)});
- v.addEventListener("canplaythrough",go);
- v.addEventListener("playing",function(){setTimeout(function(){if(v.isConnected&&!v.paused)go()},6000)});  /* canplaythrough မလာရင်လည်း ၆ စက္ကန့်ကြာရင် စ */
- if(v.readyState>=3)hide();else show();
- if(v.readyState>=4)go()}
-/* --- Lazy cover: မျက်နှာပြင်နားရောက်မှ ပုံဆွဲ (IntersectionObserver) --- */
-var LZ=null;
-function lzSet(e){var u=e.getAttribute("data-u");if(!u)return;e.classList.remove("lz");e.removeAttribute("data-u");
- e.style.backgroundImage="linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,6,4,.85)),url('"+encodeURI(u).replace(/['()]/g,escape)+"')"}
-function lzScan(){var a=document.querySelectorAll(".lz[data-u]");if(!a.length)return;
- if(!("IntersectionObserver" in window)){for(var i=0;i<a.length;i++)lzSet(a[i]);return}
- if(!LZ)LZ=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){LZ.unobserve(x.target);lzSet(x.target)}})},{rootMargin:"400px 300px"});
- for(var j=0;j<a.length;j++)LZ.observe(a[j])}
-(function(){var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;lzScan()})}
- function init(){try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}catch(e){}later()}
- if(document.body)init();else document.addEventListener("DOMContentLoaded",init)})();
 /* ---------- v17: Cloudinary Unsigned Upload (api_key လုံးဝမပို့ – file + upload_preset ၂ ခုတည်း) ---------- */
 var CBMAX=200*1048576,CLD_DEF_NAME="hdppeivq",CLD_DEF_PRESET="shwezat_unsigned";
 function cdOk(u){return /^https:\/\/[^\s"'<>]+$/i.test(String(u||"").trim())}
@@ -223,9 +192,9 @@ function parseViews(x){var m=String(x==null?"":x).replace(/[,\s_]/g,"").match(/^
 /* v39: Admin Like Editor – likes (150 / "1.2K") ကို Admin က စိတ်ကြိုက်ပြင်၊ DB မှာသိမ်း၊ လူတိုင်းမြင် */
 function likeBtn(d){return isVE()?'<button class="ledit" type="button" data-a="editlikes" data-v="'+esc(d.id)+'" aria-label="Edit likes" title="Edit likes">♥ '+fmt(d.lk||0)+' ✎</button>':""}
 function likeIcon(d){return isVE()?'<button class="lpen" type="button" data-a="editlikes" data-v="'+esc(d.id)+'" aria-label="Edit likes" title="Edit likes">✎</button>':""}
-function poster(d,tag){var lz=!!d.cover;return'<div class="poster'+(lz?" lz":"")+'" style="'+(lz?"background-color:"+col(d.a,"#3a2a5a")+";background-size:cover;background-position:center":bg(d))+'"'+(lz?' data-u="'+esc(cldImg(d.cover,400))+'"':"")+'>'+(tag?'<span class="tag">Hot</span>':"")+"</div>"}
-function card(d,tag){return'<div class="card" data-a="open" data-v="'+esc(d.id)+'"><div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"+'<p class="ct" title="'+esc(d.t)+'">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div>"}
-function row(d,n){var tag=S.live&&!S.noExt?!!d.hot:false,adm=likeBtn(d)+editBtn(d);return'<div class="row" data-a="open" data-v="'+esc(d.id)+'">'+(n?'<span class="rank">'+n+"</span>":"")+'<div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span></div>"+'<div class="info"><p class="ct" title="'+esc(d.t)+'">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div>"+(adm?'<div class="racts">'+adm+"</div>":"")+"</div></div>"}
+function poster(d,tag){return'<div class="poster" style="'+bg(d)+'">'+(tag?'<span class="tag">Hot</span>':"")+"</div>"}
+function card(d,tag){return'<div class="card" data-a="open" data-v="'+esc(d.id)+'"><div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"+'<p class="ct">'+esc(d.t)+"</p></div>"}
+function row(d,n){return'<div class="row" data-a="open" data-v="'+esc(d.id)+'">'+(n?'<span class="rank">'+n+"</span>":"")+poster(d)+'<div class="info"><strong>'+esc(d.t)+'</strong><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+'</div></div><span class="heat">▶ '+fmt(d.v)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"}
 function note(x){return'<p class="note">'+x+"</p>"}
 var GSVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 function h3(x,big){return'<h3 class="serif"'+(big?' style="font-size:24px"':"")+">"+x+"</h3>"}
@@ -242,11 +211,9 @@ function heroPick(){
 function heroHtml(){
  var p=heroPick(),h='<div class="hcar"><div class="htrack" id="htrack">';
  p.l.forEach(function(x,i){var d=x.d;
-  var pic=d.cover?'<img class="hpic" alt="" loading="'+(i?"lazy":"eager")+'" decoding="async" src="'+esc(cldImg(d.cover,720))+'" onerror="this.style.display=\'none\'">':"";
+  var pic=d.cover?'<img class="hpic" alt="" loading="'+(i?"lazy":"eager")+'" decoding="async" src="'+esc(d.cover)+'" onerror="this.style.display=\'none\'">':"";
   var fb="background:linear-gradient(160deg,"+col(d.a,"#3a2a5a")+","+col(d.b,"#c06a8a")+" 150%)";
-    // x.v (ဒီတစ်ပတ် view) အစား d.v (စုစုပေါင်း view) ကို သုံးထားသည်
-  h+='<div class="hslide" data-a="open" data-v="'+esc(d.id)+'" style="'+fb+'">'+pic+'<div class="hshade"></div><span class="hrk">#'+(i+1)+' TOP</span>'+editBtn(d)+'<div class="meta"><span class="vv">▶ '+fmt(d.v||0)+'</span><p class="ct" title="'+esc(d.t)+'">'+esc(d.t)+'</p><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div></div>";
- });
+  h+='<div class="hslide" data-a="open" data-v="'+esc(d.id)+'" style="'+fb+'">'+pic+'<div class="hshade"></div><span class="hrk">#'+(i+1)+' TOP</span><div class="meta"><span class="heat">▶ '+t("viewed",fmt(x.v))+(p.mode==="wk"?" · "+t("hero_wk"):"")+'</span><h2>'+esc(d.t)+'</h2><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div></div>"});
  h+='</div><div class="hdots" id="hdots">'+p.l.map(function(x,i){return'<button class="hdot'+(i===0?" on":"")+'" data-a="hgo" data-v="'+i+'" aria-label="'+(i+1)+'"></button>'}).join("")+"</div></div>";
  return{html:h,key:p.mode+":"+p.l.map(function(x){return x.d.id}).join(",")}}
 function heroInit(){
@@ -296,14 +263,6 @@ async function ucmYes(){
  S.fsReq=!!u.go;await playEp(u.n,true)}
 /* ---------- pages ---------- */
 function home(){return installBar()+'<input class="search" id="q" placeholder="'+esc(t("search_ph"))+'" value="'+esc(S.q)+'"><div id="hb"></div>'}
-/* v34: ခေါင်းစဉ်ကို ၂ ကြောင်းအတွင်း "..." မပါဘဲ အပြည့်ဆန့်အောင် font-size ကို CT_MAX → CT_MIN အထိ ချုံ့ (ချုံ့ပြီးမှ မဆန့်သေးရင်သာ ဖြတ်) */
-var CT_MAX=12,CT_MIN=10.5,_ftT=0;
-function fitTitles(){
- var l=document.querySelectorAll(".card p.ct"),i,e,f;
- for(i=0;i<l.length;i++)l[i].style.fontSize=CT_MAX+"px";
- for(i=0;i<l.length;i++){e=l[i];f=CT_MAX;
-  while(e.scrollHeight>e.clientHeight+1&&f>CT_MIN){f-=.5;e.style.fontSize=f+"px"}}}
-window.addEventListener("resize",function(){clearTimeout(_ftT);_ftT=setTimeout(fitTitles,150)});
 function grid(){
  var q=S.q.toLowerCase(),l=S.dr.filter(function(d){return d.t.toLowerCase().indexOf(q)>-1}),h="";
  if(!q&&l.length){var hh=heroHtml();h+=hh.html;HC.key=hh.key}
@@ -311,12 +270,12 @@ function grid(){
  h+=l.length?'<div class="grid">'+l.map(function(d,i){return card(d,S.live&&!S.noExt?!!d.hot:i<6)}).join("")+"</div>":'<div class="empty">'+t("no_match",esc(S.q))+"</div>";
  if(S.err&&!q)h+=note(t("db_err",esc(S.err)));
  if(!S.live&&!q)h+=note(SB?t("no_live_sb"):t("no_live"));
- $("#hb").innerHTML=h;heroInit();fitTitles();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitles)}
+ $("#hb").innerHTML=h;heroInit()}
 function ranks(){
  var names={hot:t("rk_hot"),"new":t("rk_new"),trend:t("rk_trend")},l=S.dr.slice();
  if(S.rank==="hot")l.sort(function(a,b){return b.v-a.v});
- else if(S.rank==="new")l=l.slice();
- else l=l.slice(0,10).sort(function(a,b){return b.v-a.v}); /* trend = အသစ်ဆုံး ၁၀ ခုအနက် view အများဆုံး */
+ else if(S.rank==="new")l.reverse();
+ else l=l.slice(-10).sort(function(a,b){return b.v-a.v});
  return h3(t("rank_title"),1)+'<div class="chips">'+Object.keys(names).map(function(k){return'<button class="chip '+(S.rank===k?"on":"")+'" data-a="rank" data-v="'+k+'">'+names[k]+"</button>"}).join("")+"</div>"+l.map(function(d,i){return row(d,i+1)}).join("")}
 function mylist(){
  var l=S.dr.filter(function(d){return S.list.indexOf(String(d.id))>-1});
@@ -330,7 +289,49 @@ function rewards(){
  h+="</div>";
  if(!m)h+='<button class="btn" data-a="checkin">'+t("checkin_login")+'</button>';
  else h+='<button class="btn" '+(can?"":"disabled ")+'data-a="checkin">'+(can?t("checkin_do",R[st]):t("come_back"))+"</button>";
- return h+note(t("reward_note"))}
+ return h+note(t("reward_note"))+(m?kyatBox():"")}
+
+/* ===== v44: နေ့စဉ် ကျပ် ၂၀၀ ဆု + ဖုန်းဘေ (MPT/ATOM/U9/Mytel) ထုတ်ယူခြင်း =====
+   Server ဘက် (supabase-v44-kyat-wallet.sql): kyat_status / kyat_claim / kyat_withdraw */
+var KY={DAY:200,GOAL:1000,OPS:["MPT","ATOM","U9","Mytel"]};
+function kk(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function kyPhone(s){
+ var p=String(s||"").replace(/[၀-၉]/g,function(c){return c.charCodeAt(0)-4160}).replace(/[\s\-().]/g,"");
+ if(/^\+?959\d{7,9}$/.test(p))p="0"+p.replace(/^\+?95/,"");
+ return/^09\d{7,9}$/.test(p)?p:""}
+function kyErr(m){m=String(m||"");return/function|schema|relation|does not exist/i.test(m)?t("ky_need_sql"):t("failed",m)}
+async function kwLoad(){
+ if(!SB||!S.me||S.kwBusy)return;S.kwBusy=true;
+ var old=S.kw||{},nk={balance:0,can:false,reqs:[],op:old.op||"",phone:old.phone||"",busy:false};
+ try{
+  var r=await SB.rpc("kyat_status");
+  if(r.error){nk.err=r.error.message||"error";nk.noSql=/function|schema|relation|does not exist/i.test(nk.err)}
+  else{var x=r.data||{};nk.balance=+x.balance||0;nk.can=!!x.can_claim;nk.reqs=Array.isArray(x.requests)?x.requests:[]}
+ }catch(e){nk.err=String(e&&e.message||e)}
+ S.kw=nk;S.kwBusy=false;
+ if(S.tab==="me"&&S.rw&&S.me)render()}
+function kyatBox(){
+ var k=S.kw,h=h3(t("ky_title"),1);
+ if(!k){if(!S.kwBusy)setTimeout(kwLoad,0);return h+note("⏳ "+t("vip_loading"))}
+ if(k.noSql)return h+note("⚠️ "+t("ky_need_sql"));
+ if(k.err)return h+note("⚠️ "+esc(k.err))+'<button class="btn" data-a="kyreload">'+t("ky_retry")+"</button>";
+ var bal=k.balance,n=KY.GOAL/KY.DAY,on=Math.min(n,Math.floor(bal/KY.DAY)),ok=bal>=KY.GOAL,i;
+ h+='<div class="acard kyc" style="margin:0 16px 12px"><div class="kyb"><span>'+t("ky_bal")+"</span><strong>"+kk(bal)+" <small>/ "+kk(KY.GOAL)+" "+t("ky_unit")+'</small></strong></div>'
+  +'<div class="kybar"><i style="width:'+Math.min(100,Math.round(bal*100/KY.GOAL))+'%"></i></div><div class="kyd">';
+ for(i=0;i<n;i++)h+='<div class="kyday'+(i<on?" on":"")+'"><strong>+'+KY.DAY+"</strong><span>"+(i<on?"✓":t("ky_day_n",i+1))+"</span></div>";
+ h+="</div></div>";
+ h+='<button class="btn" data-a="kyclaim" '+(k.can&&!k.busy?"":"disabled ")+">"+(k.can?t("ky_claim",KY.DAY):t("ky_claimed"))+"</button>";
+ /* ဖုန်းဘေ ထုတ်ယူရန် */
+ h+=h3(t("ky_wd_title"))+note(ok?t("ky_full"):t("ky_need",Math.ceil((KY.GOAL-bal)/KY.DAY)));
+ h+='<div class="kyops">'+KY.OPS.map(function(o){return'<button class="chip kyop'+(k.op===o?" on":"")+'" data-a="kyop" data-v="'+o+'"'+(ok?"":" disabled")+">"+o+"</button>"}).join("")+"</div>";
+ h+='<input class="in" id="kwph" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="'+esc(t("ky_phone_ph"))+'" value="'+esc(k.phone||"")+'"'+(ok?"":" disabled")+">";
+ h+='<button class="btn" data-a="kywd" '+(ok&&!k.busy?"":"disabled ")+">"+t("ky_wd_btn",kk(KY.GOAL))+"</button>";
+ if(k.reqs&&k.reqs.length){
+  h+=h3(t("ky_hist"));
+  k.reqs.forEach(function(q){
+   var st=q.status==="paid"?"ky_st_paid":q.status==="rejected"?"ky_st_rejected":"ky_st_pending";
+   h+='<div class="acard kyh"><span><b>'+esc(q.operator)+"</b> · "+esc(q.phone)+"<small>"+esc(String(q.created_at||"").slice(0,10))+"</small></span><span style=\"text-align:right\"><b>"+kk(q.amount)+" "+t("ky_unit")+"</b><small>"+t(st)+"</small></span></div>"})}
+ return h+note(t("ky_note"))}
 
 /* ----- login / register / forgot password ----- */
 function loginForm(){
@@ -873,17 +874,8 @@ function showVideo(d,n,u){
  var pc=$("#pc");if(pc)pc.style.display=u?"flex":"none";
  if(!u){pl.className="player";pl.innerHTML='<div><div style="font-size:40px">⏸</div><b>'+t("ep_title",n)+'</b><div class="sub" style="margin-top:6px">'+t("no_video")+'</div></div>';return}
  pl.className="player v"+(S.fs?(S.fsDir<0?" fsdn":" fsup"):"");S.fsDir=0;pl.innerHTML="";
- var K=vkey(d,n),v=preTake(K);if(!v&&PRE.v)preDrop();var pre=!!v;if(!v)v=document.createElement("video");
- v.controls=!S.fs;v.playsInline=true;v.setAttribute("playsinline","");v.preload=S.fs?"auto":"metadata";
- var u0=u,uq=cldVid(u0,QW());if(v.getAttribute("src")!==uq)v.src=uq;
- if(d.cover)v.poster=cldImg(d.cover,540);   /* ဗီဒီယိုမလာခင် မဲမနေအောင် Cover ပြ */
- var sp=document.createElement("div");sp.className="vspin";
- var fb=0;v.onerror=function(){
-  /* Optimized URL မရရင် မူရင်းလင့်ခ်ကို တစ်ကြိမ် ပြန်စမ်း */
-  if(!fb&&v.getAttribute("src")!==u0){fb=1;var ct=v.currentTime||0;v.src=u0;
-   v.addEventListener("loadedmetadata",function f(){v.removeEventListener("loadedmetadata",f);if(ct>1)try{v.currentTime=ct}catch(e){}});
-   var q=v.play();if(q&&q.catch)q.catch(function(){});return}
-  toast(t("vid_fail"))};
+ var v=document.createElement("video");v.controls=!S.fs;v.playsInline=true;v.setAttribute("playsinline","");v.preload=S.fs?"auto":"metadata";v.src=u;
+ v.onerror=function(){toast(t("vid_fail"))};
  v.addEventListener("loadedmetadata",function(){v.playbackRate=S.spd;if(S.fs&&v.videoWidth&&v.videoHeight)v.style.objectFit=v.videoWidth/v.videoHeight<.8?"cover":"contain"});
  v.addEventListener("timeupdate",function(){if(!v.isConnected)return;var f=document.getElementById("fsfill");if(f&&v.duration)f.style.width=(v.currentTime/v.duration*100)+"%"});
  v.addEventListener("play",function(){var p=document.getElementById("fsplay");if(p&&v.isConnected)p.className="fsplay"});
@@ -897,9 +889,7 @@ function showVideo(d,n,u){
  v.addEventListener("timeupdate",function(){if(!wok||!v.currentTime)return;var now=Date.now();if(now-wlast>3000){wlast=now;wSet(d.id,n,v.currentTime)}});
  v.addEventListener("pause",function(){if(wok&&v.currentTime&&!v.ended)wSet(d.id,n,v.currentTime)});
  v.addEventListener("ended",function(){wSet(d.id,n,0)});
- pl.appendChild(v);pl.appendChild(sp);bufWire(v,sp,d,n,u0);
- if(pre){if(v.error)v.onerror();else if(v.readyState>=1)v.dispatchEvent(new Event("loadedmetadata"))}   /* Preload ပြီးသား element ကို ပြန်သုံးရင် metadata handler တွေ ပြန်အလုပ်လုပ်စေ */
- v.playbackRate=S.spd;var p=v.play();
+ pl.appendChild(v);v.playbackRate=S.spd;var p=v.play();
  /* autoplay ကို browser က တားရင် Play အိုင်ကွန်ပြ – မဟုတ်ရင် မျက်နှာပြင်မဲနေပြီး ဘာလုပ်ရမှန်းမသိ */
  if(p&&p.catch)p.catch(function(){var fp=document.getElementById("fsplay");if(fp&&S.fs&&v.isConnected&&v.paused)fp.className="fsplay show"});
  if(SB&&S.live&&S.me&&!viewSeen(d.id,n)){var viewSent=false,played=0,last=null;
@@ -968,7 +958,7 @@ async function playEp(n,ok){var go=S.fsReq;S.fsReq=false;
   if(info.error){toast(info.locked?t("fs_lock",n):t("failed",info.error));showVideo(d,n,null);return}
   u=info.url||u}
  showVideo(d,n,u)}
-function closeSheet(){preDrop();S.fs=false;S.fsReq=false;S.rsm=null;csClose();$("#sheet").className="sheet";var v=document.querySelector("#pl video");if(v)v.pause();navSync()}
+function closeSheet(){S.fs=false;S.fsReq=false;S.rsm=null;csClose();$("#sheet").className="sheet";var v=document.querySelector("#pl video");if(v)v.pause();navSync()}
 
 /* ---------- storage helpers ---------- */
 function upl(path,f,cb){
@@ -1017,10 +1007,7 @@ async function loadDr(){
  var base="id,title,genre,eps,color_a,color_b,views,cover_path,price,free_eps,owner_id,episodes(n)";
  var V=[[1,1,1],[1,1,0],[1,0,0],[0,1,0],[0,0,0]],r;
  for(var vi=0;vi<V.length;vi++){
-  var q0=SB.from("dramas").select(base+(V[vi][0]?",description,is_hot":"")+(V[vi][1]?",likes_count,comments_count":"")+(V[vi][2]?",likes_override":""));
-   /* v31: အသစ်ဆုံး အပေါ်ဆုံး – created_at DESC (null အောက်ဆုံး) ပြီးမှ id DESC; created_at မရှိရင် id DESC သို့ fallback */
-   r=await(S.ordFb?q0.order("id",{ascending:false}):q0.order("created_at",{ascending:false,nullsFirst:false}).order("id",{ascending:false}));
-   if(r.error&&!S.ordFb&&/created_at/i.test(r.error.message||"")){S.ordFb=1;vi--;continue}
+  r=await SB.from("dramas").select(base+(V[vi][0]?",description,is_hot":"")+(V[vi][1]?",likes_count,comments_count":"")+(V[vi][2]?",likes_override":"")).order("id");
   if(!r.error){S.noExt=!V[vi][0];S.noSoc=!V[vi][1];S.noLk=!V[vi][2];break}
   if(!/likes_count|comments_count|likes_override|description|is_hot|column/i.test(r.error.message||""))break}
  S.err=r.error?r.error.message:"";
@@ -1031,11 +1018,11 @@ async function loadDr(){
  loadCC(S.dr.map(function(d){return d.o})).then(function(){var b=$("#by"),d=find(S.sel);if(b&&d)b.innerHTML=byHtml(d)})}
 async function setUser(ses){
  VC={}; /* user ပြောင်း/logout လုပ်ရင် မှတ်ထားတဲ့ ဗီဒီယို URL cache ရှင်း */
- if(!ses){S.me=null;S.un={};chatRtStop();S.chat=null;S.inbox=null;S.chatUn=0;var cv=$("#chatv");if(cv){cv.className="chatv";cv.innerHTML=""}imgShut();render();return}
+ if(!ses){S.me=null;S.kw=null;S.un={};chatRtStop();S.chat=null;S.inbox=null;S.chatUn=0;var cv=$("#chatv");if(cv){cv.className="chatv";cv.innerHTML=""}imgShut();render();return}
  var em=String(ses.user.email||""),isAd=em.toLowerCase()===ADMIN_EMAIL;
  var meta=ses.user.user_metadata||{},nm=meta.name||meta.full_name||em;
  /* profile ယူမရလည်း signOut မလုပ်ဘူး – fallback profile နဲ့ တန်းဝင်ခွင့်ပေးမယ် */
- S.me={id:ses.user.id,coins:0,streak:0,name:nm,email:em,is_admin:isAd};
+ S.kw=null;S.me={id:ses.user.id,coins:0,streak:0,name:nm,email:em,is_admin:isAd};
  render();
  try{
   var q=function(){return SB.from("profiles").select("*").eq("id",ses.user.id).maybeSingle()};
@@ -1054,7 +1041,7 @@ async function setUser(ses){
   var all=S.list.concat(sv).filter(function(x,i,ar){return ar.indexOf(x)===i});S.list=all;save()
  }catch(e){}
  if(S.dash&&S.me.is_admin){try{await loadAdmin()}catch(e){}}
- chatRtStart();chatUnreadLoad();chatPurge();render()}
+ chatRtStart();chatUnreadLoad();chatPurge();render();tryPend()}
 async function copyTxt(txt){
  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);return true}}catch(e){}
  try{
@@ -1120,12 +1107,12 @@ async function afterPwChange(){
  await setUser(s.data&&s.data.session);toast(t("fp_done"))}
 
 var ACT={
- tab:function(v){S.pset=false;S.rw=false;if(v==="rewards"){v="me";S.rw=!!S.me}S.tab=v;render();window.scrollTo(0,0)},
- pfdaily:function(){S.rw=true;S.pset=false;render();window.scrollTo(0,0)},
+ tab:function(v){S.pset=false;S.rw=false;if(v==="rewards"){v="me";S.rw=!!S.me;if(S.me)kwLoad()}S.tab=v;render();window.scrollTo(0,0)},
+ pfdaily:function(){S.rw=true;S.pset=false;kwLoad();render();window.scrollTo(0,0)},
  pfset:function(){S.pset=!S.pset;render();window.scrollTo(0,0)},
  crtab:function(v){S.ct=v==="pay"?"pay":"up";render();window.scrollTo(0,0)},
  rank:function(v){S.rank=v;render()},
- open:function(v){S.sel=v;S.ep=0;S.fs=false;S.rsm=null;S.fsReq=!S.dash&&!S.creatorDash;sheet();autoStart();S.fsReq=false},
+ open:function(v){if(needGate(v))return;openDrama(v)},
  ep:function(v){csClose();S.fsReq=true;playEp(+v)},
  close:closeSheet,
  like:async function(){
@@ -1253,30 +1240,17 @@ var ACT={
   finally{if(btn)btn.disabled=false}},
  cancelpw:function(){S.recov=false;render()},
  doauth:async function(){
-  if(!SB){fail(t("backend_no"));return}
-  var em=$("#ae").value.trim().toLowerCase(),pw=$("#ap").value,reg=S.mode==="reg";
-  if(!em||pw.length<6){toast(t("email_pw_req"));return}
-  var btn=document.querySelector('[data-a="doauth"]');if(btn)btn.disabled=true;
-  try{
-   var ses=null;
-   if(reg){
-    var r=await SB.auth.signUp({email:em,password:pw,options:{data:{name:($("#an").value||"").trim()}}});
-    if(r.error){fail(r.error.message);return}
-    ses=r.data&&r.data.session;
-    /* session မပြန်လာရင် ချက်ချင်း signIn ဆက်ခေါ်မယ် */
-    if(!ses){
-     var r2=await SB.auth.signInWithPassword({email:em,password:pw});
-     if(r2.error){fail(r2.error.message);return}
-     ses=r2.data&&r2.data.session}
-   }else{
-    var r3=await SB.auth.signInWithPassword({email:em,password:pw});
-    if(r3.error){fail(r3.error.message);return}
-    ses=r3.data&&r3.data.session}
-   if(!ses){fail(t("no_session"));return}
-   clrErr();
-   S.tab="me";await setUser(ses);toast(reg?t("reg_ok"):t("login_ok"));
-  }catch(e){fail(e&&e.message||e)}
-  finally{var bt=document.querySelector('[data-a="doauth"]');if(bt)bt.disabled=false}},
+   if(!SB){fail(t("backend_no"));return}
+   var em=$("#ae").value.trim().toLowerCase(),pw=$("#ap").value,reg=S.mode==="reg";
+   if(!em||pw.length<6){toast(t("email_pw_req"));return}
+   var btn=document.querySelector('[data-a="doauth"]');if(btn)btn.disabled=true;
+   try{
+    var ses=await authCore(em,pw,reg,reg?($("#an").value||"").trim():"");
+    if(!ses)return;
+    clrErr();
+    S.tab="me";await setUser(ses);toast(reg?t("reg_ok"):t("login_ok"));
+   }catch(e){fail(e&&e.message||e)}
+   finally{var bt=document.querySelector('[data-a="doauth"]');if(bt)bt.disabled=false}},
  google:async function(){
   if(!SB){toast(t("backend_no"));return}
   try{sessionStorage.setItem("zoauth","1")}catch(e){}
@@ -1550,6 +1524,114 @@ var ACT={
   await rmFiles(paths);
   closeSheet();await loadDr();if(S.dash)await loadAdmin();render();toast(t("deleted"))}
 };
+/* ===== v44: Login ဝင်ပြီးမှ Video ကြည့်နိုင်သော စနစ် (Login Gate Modal) =====
+   - Login မဝင်ရသေးဘဲ ဇာတ်လမ်းကို နှိပ်ရင် Player မဖွင့်ဘဲ Login/Register Modal ပေါ်မယ်
+   - Login/Register ပြီးတာနဲ့ ခုနှိပ်ခဲ့တဲ့ ဇာတ်လမ်းကို အလိုအလျောက် ဖွင့်မယ် (Google ဆိုရင် redirect ပြီးပြန်လာတဲ့အခါ ဆက်ဖွင့်) */
+function openDrama(v){S.sel=v;S.ep=0;S.fs=false;S.rsm=null;S.fsReq=!S.dash&&!S.creatorDash;sheet();autoStart();S.fsReq=false}
+function needGate(v){
+ if(!SB||S.me)return false;
+ S.pend=String(v);S.pendTap=true;
+ /* Session ပြန်စစ်နေတုန်းဆိုရင် authSettled() ပြီးမှ Modal / Player ဆုံးဖြတ်မယ် (Login ဝင်ပြီးသားကို Modal မပြမိစေရန်) */
+ if(S.authDone)gateOpen();
+ return true}
+function authSettled(){
+ S.authDone=true;
+ if(S.me){tryPend();return}
+ if(S.pend){
+  if(S.pendTap)gateOpen();
+  else{S.pend=null;try{sessionStorage.removeItem("zpend")}catch(e){}}}}
+function tryPend(){
+ var id=S.pend;if(!id||!S.me||!S.live)return;
+ var d=find(id);S.pend=null;S.pendTap=false;
+ try{sessionStorage.removeItem("zpend")}catch(e){}
+ if(gateIsOpen())gateHide();
+ if(d)openDrama(String(d.id))}
+function gateIsOpen(){var e=document.getElementById("lgm");return!!(e&&e.classList.contains("open"))}
+function gateHide(){var e=document.getElementById("lgm");if(e){e.className="lgm";e.innerHTML=""}}
+function gateHtml(){
+ var reg=S.gmode==="reg",d=S.pend&&find(S.pend);
+ return'<div class="lgmb"><button class="lgmx" type="button" data-a="gtclose" aria-label="'+esc(t("close"))+'">'+ICO.x+"</button>"
+  +'<h3 class="lgmt">'+esc(t("gt_title"))+"</h3>"+(d?'<p class="lgms">▶ '+esc(d.t)+"</p>":"")+'<p class="lgmn">'+esc(t("gt_sub"))+"</p>"
+  +(reg?'<input class="in" id="gn" placeholder="'+esc(t("name_ph"))+'" autocomplete="name">':"")
+  +'<input class="in" id="ge" type="email" placeholder="Email" autocomplete="email"><input class="in" id="gp" type="password" placeholder="'+esc(t("pw_ph"))+'" autocomplete="'+(reg?"new-password":"current-password")+'">'
+  +'<button class="btn" data-a="gtauth">'+t(reg?"reg_btn":"login_btn")+"</button>"
+  +(reg?"":'<button class="link" style="padding-top:0" data-a="gtforgot">'+t("forgot_link")+"</button>")
+  +'<div class="or">'+t("or")+'</div><button class="gbtn" data-a="gtgoogle">'+GSVG+t("google")+'</button><button class="link" data-a="gtmode">'+t(reg?"to_login":"to_reg")+"</button></div>"}
+function gateOpen(){
+ var e=document.getElementById("lgm");
+ if(!e){e=document.createElement("div");e.id="lgm";e.className="lgm";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("data-a","gtshade");document.body.appendChild(e)}
+ e.innerHTML=gateHtml();e.className="lgm open";navSync()}
+async function authCore(em,pw,reg,name){
+ var ses=null;
+ if(reg){
+  var r=await SB.auth.signUp({email:em,password:pw,options:{data:{name:name||""}}});
+  if(r.error){fail(r.error.message);return null}
+  ses=r.data&&r.data.session;
+  /* session မပြန်လာရင် ချက်ချင်း signIn ဆက်ခေါ်မယ် */
+  if(!ses){var r2=await SB.auth.signInWithPassword({email:em,password:pw});if(r2.error){fail(r2.error.message);return null}ses=r2.data&&r2.data.session}
+ }else{
+  var r3=await SB.auth.signInWithPassword({email:em,password:pw});
+  if(r3.error){fail(r3.error.message);return null}
+  ses=r3.data&&r3.data.session}
+ if(!ses){fail(t("no_session"));return null}
+ return ses}
+ACT.gtclose=function(){S.pend=null;S.pendTap=false;try{sessionStorage.removeItem("zpend")}catch(e){}gateHide();navSync()};
+ACT.gtshade=function(v,el,e){if(e&&e.target===el)ACT.gtclose()};
+ACT.gtmode=function(){
+ var em=(($("#ge")||{}).value||""),e=document.getElementById("lgm");if(!e)return;
+ S.gmode=S.gmode==="reg"?"login":"reg";e.innerHTML=gateHtml();var i=$("#ge");if(i)i.value=em};
+ACT.gtauth=async function(){
+ if(!SB){fail(t("backend_no"));return}
+ var reg=S.gmode==="reg",em=(($("#ge")||{}).value||"").trim().toLowerCase(),pw=($("#gp")||{}).value||"",nm=reg?((($("#gn")||{}).value)||"").trim():"";
+ if(!em||pw.length<6){toast(t("email_pw_req"));return}
+ var btn=document.querySelector('[data-a="gtauth"]');if(btn)btn.disabled=true;
+ try{
+  var ses=await authCore(em,pw,reg,nm);if(!ses)return;
+  clrErr();gateHide();navSync();
+  await setUser(ses); /* setUser အဆုံးမှာ tryPend() က ခုနှိပ်ခဲ့တဲ့ ဇာတ်လမ်းကို ဖွင့်ပေးမယ် */
+  toast(reg?t("reg_ok"):t("login_ok"));
+ }catch(e){fail(e&&e.message||e)}
+ finally{var bt=document.querySelector('[data-a="gtauth"]');if(bt)bt.disabled=false}};
+ACT.gtgoogle=async function(){
+ if(!SB){toast(t("backend_no"));return}
+ try{sessionStorage.setItem("zpend",S.pend||"")}catch(e){}
+ var r=await SB.auth.signInWithOAuth({provider:"google",options:{redirectTo:mailRedirect(),queryParams:{prompt:"select_account"}}});
+ if(r.error){try{sessionStorage.removeItem("zpend")}catch(e){}fail(r.error.message)}};
+ACT.gtforgot=function(){
+ var em=(($("#ge")||{}).value||"").trim().toLowerCase();
+ gateHide();S.tab="me";S.mode="forgot";S.fp={step:1,email:em,next:0};clrErr();render();navSync();window.scrollTo(0,0)};
+document.addEventListener("keydown",function(e){
+ var id=e.target&&e.target.id;
+ if(e.key==="Enter"&&(id==="ge"||id==="gp"||id==="gn")){e.preventDefault();ACT.gtauth()}});
+/* ===== v44: နေ့စဉ် ကျပ် ၂၀၀ – Claim / ဖုန်းဘေ ထုတ်ယူ ===== */
+ACT.kyreload=function(){S.kw=null;S.kwBusy=false;render()};
+ACT.kyop=function(v){
+ if(!S.kw)return;S.kw.op=v;
+ Array.prototype.forEach.call(document.querySelectorAll(".kyop"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)})};
+ACT.kyclaim=async function(v,btn){
+ var k=S.kw;if(!SB||!S.me){toast(t("need_login"));return}
+ if(!k||!k.can||k.busy)return;
+ k.busy=true;if(btn)btn.disabled=true;
+ try{
+  var r=await SB.rpc("kyat_claim");
+  if(r.error){var m=r.error.message||"";if(/already/i.test(m)){k.can=false;toast(t("ky_done"))}else toast(kyErr(m));return}
+  var x=r.data||{};k.balance=+x.balance||k.balance+KY.DAY;k.can=false;toast(t("ky_gain",+x.gain||KY.DAY));
+ }catch(e){toast(kyErr(e&&e.message||e))}
+ finally{k.busy=false;render()}};
+ACT.kywd=async function(v,btn){
+ var k=S.kw;if(!SB||!S.me||!k||k.busy||k.balance<KY.GOAL)return;
+ var raw=(($("#kwph")||{}).value)||k.phone||"";k.phone=raw;
+ if(!k.op){toast(t("ky_need_op"));return}
+ var ph=kyPhone(raw);if(!ph){toast(t("ky_bad_phone"));return}
+ if(!confirm(t("ky_wd_q",k.op,ph,kk(KY.GOAL))))return;
+ k.busy=true;if(btn)btn.disabled=true;
+ try{
+  var r=await SB.rpc("kyat_withdraw",{p_operator:k.op,p_phone:ph});
+  if(r.error){k.busy=false;toast(kyErr(r.error.message));render();return}
+  k.phone="";toast(t("ky_wd_ok"));
+ }catch(e){k.busy=false;toast(kyErr(e&&e.message||e));render();return}
+ finally{k.busy=false}
+ S.kwBusy=false;await kwLoad();render()};
 /* ---------- v13: နောက်သို့ (Back) + Android Back = Browser History စနစ် ----------
    Layer (အဆင့်) ကို UI အခြေအနေကနေ တွက်တယ်:  Home(0) < Tab တစ်ခု(1) < Dashboard/Forgot(2) < Popup/Modal(3)
    Layer တိုးရင် history.pushState၊ Back နှိပ်ရင် (popstate) အပေါ်ဆုံး layer ကို ပိတ်၊ Home မှာမှ App ထွက် */
@@ -1563,10 +1645,11 @@ function subLayer(){
  if(S.rw)return"rw";
  if(S.pset)return"pset";
  return null}
-function depth(){return(S.tab!=="home"?1:0)+(subLayer()?1:0)+(sheetOpen()?1:0)+(ucmIsOpen()?1:0)+(S.chat?1:0)+(imgOpenQ()?1:0)}
+function depth(){return(S.tab!=="home"?1:0)+(subLayer()?1:0)+(sheetOpen()?1:0)+(ucmIsOpen()?1:0)+(gateIsOpen()?1:0)+(S.chat?1:0)+(imgOpenQ()?1:0)}
 function closeTop(){
  if(imgOpenQ()){imgShut();return}
  if(ucmIsOpen()){ucmClose();return}
+ if(gateIsOpen()){ACT.gtclose();return}
  if(S.chat){chatClose();return}
  if(sheetOpen()){closeSheet();return}
  var l=subLayer();
@@ -1677,7 +1760,7 @@ ACT.hgo=function(v){if(HC.go)HC.go(+v)};
   if(r.data!==true){toast("Password မှားနေပါတယ်");return}
   S.vpw=pw;try{sessionStorage.setItem("vpw",pw)}catch(_){}render();toast("🔧 Admin mode ON – ✎ ကိုနှိပ်ပြီး Views ပြင်ပါ")})})();
 document.addEventListener("click",function(e){var el=e.target.closest("[data-a]");if(!el||el.disabled)return;var f=ACT[el.getAttribute("data-a")];if(f)f(el.getAttribute("data-v"),el,e)});
-document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;grid()}else if(e.target.id==="us")refUl();else if(e.target.id==="nc"||e.target.id==="crcover")covPrev(e.target.id,e.target.value)});
+document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;grid()}else if(e.target.id==="us")refUl();else if(e.target.id==="nc"||e.target.id==="crcover")covPrev(e.target.id,e.target.value);else if(e.target.id==="kwph"&&S.kw)S.kw.phone=e.target.value});
 document.addEventListener("change",async function(e){
  var el=e.target,c=el.getAttribute&&el.getAttribute("data-c");if(!c)return;
  var f=el.files&&el.files[0];
@@ -1712,14 +1795,10 @@ document.addEventListener("change",async function(e){
 });
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();S.inst=e;if(S.tab==="home"||S.tab==="me")render()});
 window.addEventListener("appinstalled",function(){S.inst=null;toast(t("installed_ok"));render()});
-/* Service Worker / Cache / Registration နဲ့ဆိုင်တဲ့ error တွေကို UI မပြ – console.warn သာ */
-function isSwNoise(x){var s=String((x&&(x.message||x.reason&&x.reason.message))||x||""),n=String(x&&(x.name||x.reason&&x.reason.name)||"");
- return /ServiceWorker|service worker|sw\.js|Failed to (update|register)|script resource|unknown error occurred when fetching the script/i.test(s)||/SecurityError|InvalidStateError/.test(n)&&/worker|scope/i.test(s)}
 function showErr(m){var b=$("#err");if(!b)return;b.style.display="block";b.textContent=m}
-window.addEventListener("error",function(e){var m=e&&e.message||"";if(!m||/^Script error\.?$/i.test(m)||/ResizeObserver loop/i.test(m))return;if(isSwNoise(e)){try{console.warn("[SW]",m)}catch(_){}return}showErr("Error: "+m)});
+window.addEventListener("error",function(e){var m=e&&e.message||"";if(!m||/^Script error\.?$/i.test(m)||/ResizeObserver loop/i.test(m))return;showErr("Error: "+m)});
 window.addEventListener("unhandledrejection",function(e){var rs=e&&e.reason,nm=rs&&rs.name,m=String(rs&&rs.message||rs||"");
  if(nm==="AbortError"||nm==="NotAllowedError"||/play\(\) request/i.test(m))return; /* ဗီဒီယို autoplay / episode ပြောင်းလိုက်လို့ ဖြစ်တဲ့ ပုံမှန်အမှား */
- if(isSwNoise(e)){try{e.preventDefault()}catch(_){}try{console.warn("[SW]",m)}catch(_){}return}
  showErr("Error: "+m)});
 (async function boot(){
  document.documentElement.lang=S.lang;
@@ -1731,9 +1810,10 @@ window.addEventListener("unhandledrejection",function(e){var rs=e&&e.reason,nm=r
   }
  }catch(e){}
  if(BOOT.qs.get("r")&&!BOOT.qs.get("code"))cleanUrl();
+ try{var zp=sessionStorage.getItem("zpend");if(zp)S.pend=zp}catch(e){}
  render();
- loadDr().then(function(){render();deepOpen()},function(){});
- initAuth().catch(function(e){showErr(t("auth_err",e&&e.message||e))});
+ loadDr().then(function(){render();deepOpen();tryPend()},function(){});
+ initAuth().catch(function(e){showErr(t("auth_err",e&&e.message||e))}).then(function(){authSettled()});
 })();
 })();
 

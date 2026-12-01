@@ -1,5 +1,5 @@
 /* sw.js – ရွှေဇာတ်ခုံ (hardened) */
-const VERSION = "v50";                     /* ← deploy လုပ်တိုင်း တိုးပါ */
+const VERSION = "v51";                     /* ← deploy လုပ်တိုင်း တိုးပါ */
 const CACHE = "shwezat-" + VERSION;
 const CORE = ["./", "index.html", "manifest.json", "i18n.js", "app.js", "config.js", "icon-192.png"];
 
