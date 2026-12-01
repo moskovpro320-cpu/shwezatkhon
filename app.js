@@ -51,9 +51,9 @@ en:{n_chat:"Chat",cm_reply:"Reply",cm_replying:"Replying to {0}",cm_view_rep:"Vi
  ch_title:"Chat",ch_search_ph:"Find people by name (min. 2 letters)",ch_login:"Log in to chat",ch_none:"No conversations yet – search above or tap a name in the comments",
  ch_ph:"Type a message...",ch_send:"Send",ch_empty:"Say hi 👋",ch_you:"You: ",ch_need_sql:"Run supabase-v41-reply-chat.sql in Supabase first",ch_nores:"No one found",ch_self:"You can’t chat with yourself",ch_fast:"Sending too fast – wait a moment",ch_fail:"Couldn’t send: {0}",ch_loading:"Please wait...",ch_chat_tip:"Tap to chat",ch_photo:"📷 Photo",ch_photo_btn:"Send a photo",ch_photo_exp:"This photo was deleted after 7 days",ch_photo_note:"Photos are deleted automatically after 7 days",ch_days_left:"{0}d left",ch_sending_img:"Sending photo...",ch_img_big:"Photo too large (max 25MB)",ch_need_sql2:"Run supabase-v42-chat-photos.sql in Supabase first",ch_seen:"Seen",ch_close:"Close",ch_save:"Save to phone",ch_saved:"✅ Photo saved",ch_save_fail:"Couldn’t save – press and hold the photo to save it"}};
 ["my","en"].forEach(function(l){I18N[l]=I18N[l]||{};for(var k in A[l])I18N[l][k]=A[l][k]})})();
-/* v44: Login Gate + နေ့စဉ် ကျပ် ၂၀၀ / ဖုန်းဘေ စာသားများ */
+/* v44: Login Gate (v45: Login ပြီးရင် auto-play မလုပ် – ▶ ထပ်နှိပ်မှ play) + နေ့စဉ် ကျပ် ၂၀၀ / ဖုန်းဘေ စာသားများ */
 (function(){var A={
-my:{gt_title:"ဗီဒီယိုကြည့်ရန် Login ဝင်ပါ",gt_sub:"အကောင့်မရှိသေးရင် အခမဲ့ ဖွင့်လိုက်ပါ – ပြီးတာနဲ့ ခုနှိပ်ခဲ့တဲ့ ဗီဒီယိုကို အလိုအလျောက် ဆက်ဖွင့်ပေးပါမယ်",
+my:{gt_title:"ဗီဒီယိုကြည့်ရန် Login ဝင်ပါ",gt_sub:"အကောင့်မရှိသေးရင် အခမဲ့ ဖွင့်လိုက်ပါ – ပြီးတာနဲ့ ခုနှိပ်ခဲ့တဲ့ ဗီဒီယိုကို အသင့်ပြင်ထားပေးပါမယ်၊ ▶ ကို ထပ်နှိပ်မှ စဖွင့်ပါမယ်",rdy_tap:"နှိပ်ပြီး ကြည့်မယ်",rdy_resume:"အပိုင်း {0} မှ ဆက်ကြည့်မယ်",
  ky_title:"💰 နေ့စဉ် ကျပ် ၂၀၀ ဆု",ky_bal:"စုမိငွေ",ky_unit:"ကျပ်",ky_day_n:"ရက် {0}",
  ky_claim:"ကျပ် {0} ယူမယ်",ky_claimed:"ဒီနေ့ ယူပြီးပါပြီ – မနက်ဖြန် ပြန်လာပါ",ky_gain:"ကျပ် {0} ရပါပြီ 🎉",
  ky_need:"နောက်ထပ် {0} ရက် ယူရင် ကျပ် ၁,၀၀၀ ပြည့်ပြီး ဖုန်းဘေ ထုတ်လို့ရပါပြီ",ky_full:"🎉 ကျပ် ၁,၀၀၀ ပြည့်ပါပြီ – ဖုန်းဘေ ထုတ်ယူနိုင်ပါပြီ",
@@ -63,7 +63,7 @@ my:{gt_title:"ဗီဒီယိုကြည့်ရန် Login ဝင်ပ�
  ky_hist:"ထုတ်ယူမှု မှတ်တမ်း",ky_st_pending:"⏳ စောင့်ဆိုင်းဆဲ",ky_st_paid:"✅ ပေးပြီး",ky_st_rejected:"❌ ပယ်ချ (ပြန်အမ်းပြီး)",
  ky_done:"ဒီနေ့အတွက် ယူပြီးသားပါ",ky_need_sql:"supabase-v44-kyat-wallet.sql ကို Supabase မှာ အရင် Run ပါ",ky_retry:"ပြန်ကြိုးစားမယ်",
  ky_note:"တစ်ရက် ၁ ကြိမ် (မြန်မာစံတော်ချိန် သန်းခေါင်ယံမှာ ပြန်စ) · ကျပ် ၁,၀၀၀ ပြည့်ရင် ထုတ်ယူနိုင် · ထုတ်ပြီးရင် လက်ကျန်ကို ဆက်စုလို့ရ"},
-en:{gt_title:"Log in to watch",gt_sub:"No account yet? Sign up free – the video you tapped will open automatically afterwards",
+en:{gt_title:"Log in to watch",gt_sub:"No account yet? Sign up free – the video you tapped will be ready afterwards; tap ▶ again to start",rdy_tap:"Tap to watch",rdy_resume:"Continue from episode {0}",
  ky_title:"💰 Daily 200 Kyat reward",ky_bal:"Saved",ky_unit:"Kyat",ky_day_n:"Day {0}",
  ky_claim:"Claim {0} Kyat",ky_claimed:"Claimed today – come back tomorrow",ky_gain:"+{0} Kyat 🎉",
  ky_need:"Claim {0} more day(s) to reach 1,000 Kyat and withdraw phone credit",ky_full:"🎉 You have 1,000 Kyat – you can withdraw phone credit now",
@@ -159,21 +159,68 @@ function catUp(f,name,cb){return new Promise(function(res){
  x.onerror=function(){res({error:"net"})};
  x.ontimeout=function(){res({error:"net"})};
  x.send(fd)})}
+/* ===== v32: ဗီဒီယိုကို PixelDrain သို့ တိုက်ရိုက်တင် (Admin သာ) – POST https://pixeldrain.com/api/file ===== */
+var PDMAX=2*1024*1048576,PD_BUSY={},PD_NET="ချိတ်ဆက်မရပါ (browser က request ကို ပိတ်လိုက်တာ ဒါမှမဟုတ် ကွန်ရက်ပြတ်တာ) – ဖြစ်နိုင်တဲ့ အကြောင်းရင်း: (၁) အင်တာနက်ပြတ်/မတည်ငြိမ် (၂) CORS/CSP ပိတ်ထား – Netlify _headers ထဲက Content-Security-Policy ရဲ့ connect-src မှာ https://pixeldrain.com မပါခြင်း (၃) AdBlock/VPN/Private DNS က pixeldrain.com ကို ပိတ်ထားခြင်း (၄) API Key ထဲမှာ မမှန်တဲ့ စာလုံးပါခြင်း (၅) ဖိုင်ကြီးလွန်းလို့ ဖုန်း memory မလောက်ခြင်း";
+function pdKey(ask){
+ var k="";try{k=String((window.CFG&&window.CFG.PIXELDRAIN_API_KEY)||localStorage.getItem("pd_key")||"").trim()}catch(e){}
+ if(!k&&ask){var x=prompt("PixelDrain API Key ထည့်ပါ\n(pixeldrain.com → Account → API keys မှာ ယူပါ)\nဒီဖုန်း/Browser ထဲမှာပဲ သိမ်းထားမယ်။","");k=String(x||"").trim();if(k){try{localStorage.setItem("pd_key",k)}catch(e){}}}
+ return k}
+function pdMB(n){return(n/1048576).toFixed(n>=104857600?0:1)}
+function pdErrTxt(st,j){
+ var c=(j&&j.value)||"",m=(j&&j.message)||"";
+ if(st===401||/authentication/i.test(c)){try{localStorage.removeItem("pd_key")}catch(e){}return"API Key မှားနေ/မရှိပါ ("+(c||"401")+") – သိမ်းထားတဲ့ Key ကို ဖျက်လိုက်ပြီ၊ ခလုတ်ကို ပြန်နှိပ်ပြီး Key အမှန် ထည့်ပါ (config.js ထဲက PIXELDRAIN_API_KEY ကို သုံးထားရင် အဲဒီမှာ ပြင်ပါ)"}
+ if(st===403)return"PixelDrain က ပိတ်ပင်ထားပါတယ် ("+(c||"403")+") – "+(/ip_banned/.test(c)?"ဒီ IP ကို ban ထားတယ် (VPN ပိတ်ကြည့်ပါ)":/account/.test(c)?"Account ကို ban ထားတယ်":"Key/Account အခွင့်အရေး မလုံလောက်ပါ")
+ if(st===413||/too_large/.test(c))return"ဖိုင်က သင့် PixelDrain Plan ခွင့်ပြုတာထက် ကြီးနေပါတယ် (file_too_large)"
+ if(st===422||/no_file/.test(c))return"ဖိုင်ကို ဖတ်မရ/ဗလာဖြစ်နေပါတယ် (no_file) – ဖိုင်ကို ပြန်ရွေးပါ"
+ if(st===429)return"တောင်းဆိုမှု များလွန်းလို့ ခဏ ပိတ်ထားပါတယ် (429) – မိနစ်အနည်းငယ်စောင့်ပြီး ပြန်စမ်းပါ"
+ if(st>=500)return"PixelDrain server ပြဿနာ ("+st+(c?" "+c:"")+") – နောက်မှ ပြန်စမ်းပါ"
+ return"PixelDrain က လက်မခံပါ (HTTP "+st+(c?" · "+c:"")+(m?" · "+m:"")+")"}
+function pdUp(f,name,cb){return new Promise(function(res){
+ var key=pdKey(1);if(!key){res({error:"API Key မထည့်ထားလို့ မတင်ဖြစ်ပါ – ခလုတ်ကို ပြန်နှိပ်ပြီး PixelDrain API Key ထည့်ပါ"});return}
+ if(typeof navigator!=="undefined"&&navigator.onLine===false){res({error:"အင်တာနက် မရှိပါ (offline) – ချိတ်ဆက်ပြီး ပြန်စမ်းပါ"});return}
+ var auth;try{auth="Basic "+btoa(":"+key)}catch(e){res({error:"API Key ထဲမှာ မမှန်တဲ့ စာလုံးပါနေပါတယ် – Key ကို ပြန်ကူးထည့်ပါ"});return}
+ var fd=new FormData();fd.append("name",name);fd.append("file",f,name);
+ var x=new XMLHttpRequest(),done=false;
+ function fin(o){if(done)return;done=true;window.onbeforeunload=null;res(o)}
+ x.open("POST","https://pixeldrain.com/api/file");x.setRequestHeader("Authorization",auth);
+ window.onbeforeunload=function(e){e.preventDefault();e.returnValue="";return""};
+ x.upload.onprogress=function(e){if(e.lengthComputable&&cb)cb(Math.min(99,Math.round(e.loaded*100/e.total)),e.loaded,e.total)};
+ x.upload.onload=function(){if(cb)cb(100,f.size,f.size,1)};
+ x.onload=function(){
+  var j=null;try{j=JSON.parse(x.responseText)}catch(e){}
+  if(x.status>=200&&x.status<300&&j&&j.id&&/^[A-Za-z0-9_-]{3,40}$/.test(j.id)&&j.success!==false){fin({url:"https://pixeldrain.com/api/file/"+j.id,id:j.id});return}
+  fin({error:pdErrTxt(x.status,j)})};
+ x.onerror=function(){fin({error:PD_NET})};
+ x.ontimeout=function(){fin({error:"အချိန်ကြာလွန်းလို့ ရပ်သွားပါတယ် (timeout) – အင်တာနက် မြန်မြန်ရတဲ့နေရာမှာ ပြန်စမ်းပါ"})};
+ x.onabort=function(){fin({error:"တင်တာကို ရပ်လိုက်ပါတယ်"})};
+ try{x.send(fd)}catch(e){fin({error:"ဖိုင်ကို ဖတ်မရပါ ("+(e&&e.message||e)+") – ဖိုင်ကို ပြန်ရွေးပါ"})}})}
 function upErr(e){
  if(e==="big")return"ဖိုင် 200MB ထက် ကြီးနေပါသည် — Link ထည့်ပါ";
  return"တင်မရပါ: "+(e==="net"?"အင်တာနက်/ချိတ်ဆက်မှု ပြတ်သွားပါတယ် (သို့)":e)}
-function pickBtn(tid,kind,flush,label){return'<div style="padding:'+(flush?"0":"0 16px")+' 8px"><label class="chip up">'+(label?esc(label):"📁 ဖုန်းထဲမှ ဖိုင်ရွေးတင်ရန် (Cloudinary Auto Link)")+'<input class="fi" type="file" accept="'+(kind==="img"?"image/*":"video/*")+'" data-c="pick" data-t="'+tid+'" data-k="'+kind+'"></label><div id="st_'+tid+'"></div></div>'}
+function pickBtn(tid,kind,flush,label){return'<div style="padding:'+(flush?"0":"0 16px")+' 8px"><label class="chip up">'+(label?esc(label):(kind==="vid"&&isAdm()?"📁 ဖုန်းထဲမှ ဗီဒီယိုရွေးတင်ရန် (PixelDrain Auto Link)":"📁 ဖုန်းထဲမှ ဖိုင်ရွေးတင်ရန် (Cloudinary Auto Link)"))+'<input class="fi" type="file" accept="'+(kind==="img"?"image/*":"video/*")+'" data-c="pick" data-t="'+tid+'" data-k="'+kind+'"></label><div id="st_'+tid+'"></div></div>'}
 function pickSt(tid,msg,pct,bad){var e=$("#st_"+tid);if(!e)return;e.innerHTML='<div class="note" style="padding:6px 0 0;'+(bad?"color:var(--coral)":"")+'">'+esc(msg)+"</div>"+(pct!=null?'<div class="pbar"><i style="width:'+pct+'%"></i></div>':"")}
 async function pickUp(f,tid,kind){
  var inp=$("#"+tid);
  if(kind==="img"&&f.type&&f.type.indexOf("image")!==0){pickSt(tid,t("only_img"),null,1);return}
  if(kind==="vid"&&f.type&&f.type.indexOf("video")!==0){pickSt(tid,t("only_video"),null,1);return}
- if(f.size>CBMAX){pickSt(tid,upErr("big"),null,1);return}
- pickSt(tid,"⏳ တင်နေပါသည်... (0%)",0);
+ var usePD=(kind==="vid"&&isAdm());
+ if(usePD&&PD_BUSY[tid]){pickSt(tid,"⏳ ယခင်ဖိုင် တင်နေဆဲပါ – ပြီးမှ ထပ်ရွေးပါ");return}
+ if(usePD&&f.size>PDMAX){pickSt(tid,"ဖိုင် 2GB ထက် ကြီးနေပါသည် ("+pdMB(f.size)+" MB) – ဗီဒီယိုကို ချုံ့ပြီး ပြန်ရွေးပါ",null,1);return}
+ if(!usePD&&f.size>CBMAX){pickSt(tid,upErr("big"),null,1);return}
+ pickSt(tid,usePD?"⏳ PixelDrain သို့ ပြင်ဆင်နေပါသည်... ("+pdMB(f.size)+" MB)":"⏳ တင်နေပါသည်... (0%)",0);
  if(kind==="img"){try{if(window.__pvB)URL.revokeObjectURL(window.__pvB);window.__pvB=URL.createObjectURL(f);covPrev(tid,window.__pvB)}catch(e){}}
  try{
   var body=f,name="f"+Date.now()+"."+vidExt(f);
   if(kind==="img"){body=await shrink(f);name="f"+Date.now()+".jpg"}
+  if(usePD){
+   PD_BUSY[tid]=1;var rp;
+   try{rp=await pdUp(body,name,function(pc,ld,tt,wait){
+    pickSt(tid,wait?"⏳ 100% – ဖိုင်အားလုံး ပို့ပြီးပါပြီ၊ PixelDrain က လက်ခံအတည်ပြုနေပါသည်... (ခဏစောင့်ပါ၊ မပိတ်ပါနဲ့)":"⏳ PixelDrain သို့ တင်နေပါသည်... "+pc+"% ("+pdMB(ld)+" / "+pdMB(tt)+" MB) – မပိတ်ပါနဲ့",pc)})}
+   finally{PD_BUSY[tid]=0}
+   if(rp.error){pickSt(tid,"❌ PixelDrain သို့ တင်မရပါ: "+rp.error,null,1);return}
+   var i3=$("#"+tid);if(i3)i3.value=rp.url;
+   pickSt(tid,"✅ PixelDrain သို့ တင်ပြီးပါပြီ (ID: "+rp.id+") – Video URL ထဲ အလိုအလျောက် ဖြည့်ပေးပြီး၊ သိမ်းဖို့ ခလုတ်ကို နှိပ်ပါ");
+   return}
   var r=await catUp(body,name,function(pc){pickSt(tid,"⏳ တင်နေပါသည်... ("+pc+"%)",pc)});
   if(r.error){pickSt(tid,upErr(r.error),null,1);return}
   var i2=$("#"+tid);if(i2)i2.value=r.url;
@@ -987,7 +1034,7 @@ async function playEp(n,ok){var go=S.fsReq;S.fsReq=false;
   if(info.error){toast(info.locked?t("fs_lock",n):t("failed",info.error));showVideo(d,n,null);return}
   u=info.url||u}
  showVideo(d,n,u)}
-function closeSheet(){S.fs=false;S.fsReq=false;S.rsm=null;csClose();$("#sheet").className="sheet";var v=document.querySelector("#pl video");if(v)killVid(v);navSync()}
+function closeSheet(){readyClear();S.fs=false;S.fsReq=false;S.rsm=null;csClose();$("#sheet").className="sheet";var v=document.querySelector("#pl video");if(v)killVid(v);navSync()}
 
 /* ---------- storage helpers ---------- */
 function upl(path,f,cb){
@@ -1557,7 +1604,8 @@ var ACT={
 /* ===== v44: Login ဝင်ပြီးမှ Video ကြည့်နိုင်သော စနစ် (Login Gate Modal) =====
    - Login မဝင်ရသေးဘဲ ဇာတ်လမ်းကို နှိပ်ရင် Player မဖွင့်ဘဲ Login/Register Modal ပေါ်မယ်
    - Login/Register ပြီးတာနဲ့ ခုနှိပ်ခဲ့တဲ့ ဇာတ်လမ်းကို အလိုအလျောက် ဖွင့်မယ် (Google ဆိုရင် redirect ပြီးပြန်လာတဲ့အခါ ဆက်ဖွင့်) */
-function openDrama(v){S.sel=v;S.ep=0;S.fs=false;S.rsm=null;S.fsReq=!S.dash&&!S.creatorDash;sheet();autoStart();S.fsReq=false}
+function readyClear(){try{sessionStorage.removeItem("zready")}catch(e){}}
+function openDrama(v){readyClear();S.sel=v;S.ep=0;S.fs=false;S.rsm=null;S.fsReq=!S.dash&&!S.creatorDash;sheet();autoStart();S.fsReq=false}
 function needGate(v){
  if(!SB||S.me)return false;
  S.pend=String(v);S.pendTap=true;
@@ -1566,7 +1614,7 @@ function needGate(v){
  return true}
 function authSettled(){
  S.authDone=true;
- if(S.me){tryPend();return}
+ if(S.me){tryPend();restoreReady();return}
  if(S.pend){
   if(S.pendTap)gateOpen();
   else{S.pend=null;try{sessionStorage.removeItem("zpend")}catch(e){}}}}
@@ -1575,7 +1623,22 @@ function tryPend(){
  var d=find(id);S.pend=null;S.pendTap=false;
  try{sessionStorage.removeItem("zpend")}catch(e){}
  if(gateIsOpen())gateHide();
- if(d)openDrama(String(d.id))}
+ /* Login ပြီးရင် auto-play မလုပ်ဘဲ "အသင့်" Screen ပဲ ပြမယ် – ▶ ထပ်နှိပ်မှ စဖွင့်မယ် */
+ if(d)showReady(String(d.id))}
+function showReady(id){
+ var d=find(id);if(!d)return;
+ S.sel=String(d.id);S.ep=0;S.fs=false;S.fsReq=false;S.rsm=null;
+ try{sessionStorage.setItem("zready",String(d.id))}catch(e){}
+ sheet();
+ var pl=$("#pl");if(!pl)return;
+ var w=wGet(d.id),sub=(w&&w.n>1&&w.n<=d.eps)?'<div class="rdys">'+esc(t("rdy_resume",w.n))+"</div>":"";
+ pl.innerHTML='<div class="rdyb" data-a="readyplay" role="button" tabindex="0"><span>▶</span><b>'+esc(t("rdy_tap"))+"</b>"+sub+"</div>"}
+/* reload / redirect ဖြစ်သွားလည်း အသင့် Screen ပြန်ပေါ်စေရန် */
+function restoreReady(){
+ var id=null;try{id=sessionStorage.getItem("zready")}catch(e){}
+ if(!id||!S.me||!S.live||S.pend||sheetOpen())return;
+ if(find(id))showReady(id);else readyClear()}
+
 function gateIsOpen(){var e=document.getElementById("lgm");return!!(e&&e.classList.contains("open"))}
 function gateHide(){var e=document.getElementById("lgm");if(e){e.className="lgm";e.innerHTML=""}}
 function gateHtml(){
@@ -1605,6 +1668,7 @@ async function authCore(em,pw,reg,name){
   ses=r3.data&&r3.data.session}
  if(!ses){fail(t("no_session"));return null}
  return ses}
+ACT.readyplay=function(){if(!S.sel)return;openDrama(String(S.sel))};
 ACT.gtclose=function(){S.pend=null;S.pendTap=false;try{sessionStorage.removeItem("zpend")}catch(e){}gateHide();navSync()};
 ACT.gtshade=function(v,el,e){if(e&&e.target===el)ACT.gtclose()};
 ACT.gtmode=function(){
@@ -1842,7 +1906,7 @@ window.addEventListener("unhandledrejection",function(e){var rs=e&&e.reason,nm=r
  if(BOOT.qs.get("r")&&!BOOT.qs.get("code"))cleanUrl();
  try{var zp=sessionStorage.getItem("zpend");if(zp)S.pend=zp}catch(e){}
  render();
- loadDr().then(function(){render();deepOpen();tryPend()},function(){});
+ loadDr().then(function(){render();deepOpen();tryPend();restoreReady()},function(){});
  initAuth().catch(function(e){showErr(t("auth_err",e&&e.message||e))}).then(function(){authSettled()});
 })();
 })();
