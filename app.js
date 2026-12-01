@@ -104,6 +104,8 @@ function toast(m){var e=$("#toast");e.textContent=m;e.className="toast show";cle
 function fail(m){m=String(m||"Unknown error");toast(m);var e=$("#toast");clearTimeout(toast.h);toast.h=setTimeout(function(){e.className="toast"},7000);var b=$("#err");if(b){b.style.display="block";b.textContent=m}}
 function clrErr(){var b=$("#err");if(b)b.style.display="none"}
 function today(){return new Date().toISOString().slice(0,10)}
+/* v45: အသစ်ဆုံး (id အကြီးဆုံး) ကို ထိပ်ဆုံး */
+function newest(a,b){return(+b.id||0)-(+a.id||0)}
 function find(id){for(var i=0;i<S.dr.length;i++)if(String(S.dr[i].id)===String(id))return S.dr[i]}
 function isAdm(){return !!(SB&&S.me&&S.me.is_admin)}
 function col(c,d){return /^#[0-9a-f]{3,8}$/i.test(c||"")?c:d}
@@ -265,6 +267,7 @@ async function ucmYes(){
 function home(){return installBar()+'<input class="search" id="q" placeholder="'+esc(t("search_ph"))+'" value="'+esc(S.q)+'"><div id="hb"></div>'}
 function grid(){
  var q=S.q.toLowerCase(),l=S.dr.filter(function(d){return d.t.toLowerCase().indexOf(q)>-1}),h="";
+ if(S.live)l.sort(newest); /* "သင်ကြိုက်နိုင်သည်များ" = အသစ်တင်ထားတာ အပေါ်ဆုံး */
  if(!q&&l.length){var hh=heroHtml();h+=hh.html;HC.key=hh.key}
  h+=h3(q?t("search_res"):t("you_may_like"));
  h+=l.length?'<div class="grid">'+l.map(function(d,i){return card(d,S.live&&!S.noExt?!!d.hot:i<6)}).join("")+"</div>":'<div class="empty">'+t("no_match",esc(S.q))+"</div>";
@@ -274,8 +277,8 @@ function grid(){
 function ranks(){
  var names={hot:t("rk_hot"),"new":t("rk_new"),trend:t("rk_trend")},l=S.dr.slice();
  if(S.rank==="hot")l.sort(function(a,b){return b.v-a.v});
- else if(S.rank==="new")l.reverse();
- else l=l.slice(-10).sort(function(a,b){return b.v-a.v});
+ else if(S.rank==="new")l.sort(newest);
+ else l=l.sort(newest).slice(0,10).sort(function(a,b){return b.v-a.v});
  return h3(t("rank_title"),1)+'<div class="chips">'+Object.keys(names).map(function(k){return'<button class="chip '+(S.rank===k?"on":"")+'" data-a="rank" data-v="'+k+'">'+names[k]+"</button>"}).join("")+"</div>"+l.map(function(d,i){return row(d,i+1)}).join("")}
 function mylist(){
  var l=S.dr.filter(function(d){return S.list.indexOf(String(d.id))>-1});
@@ -1007,13 +1010,14 @@ async function loadDr(){
  var base="id,title,genre,eps,color_a,color_b,views,cover_path,price,free_eps,owner_id,episodes(n)";
  var V=[[1,1,1],[1,1,0],[1,0,0],[0,1,0],[0,0,0]],r;
  for(var vi=0;vi<V.length;vi++){
-  r=await SB.from("dramas").select(base+(V[vi][0]?",description,is_hot":"")+(V[vi][1]?",likes_count,comments_count":"")+(V[vi][2]?",likes_override":"")).order("id");
+  r=await SB.from("dramas").select(base+(V[vi][0]?",description,is_hot":"")+(V[vi][1]?",likes_count,comments_count":"")+(V[vi][2]?",likes_override":"")).order("id",{ascending:false});
   if(!r.error){S.noExt=!V[vi][0];S.noSoc=!V[vi][1];S.noLk=!V[vi][2];break}
   if(!/likes_count|comments_count|likes_override|description|is_hot|column/i.test(r.error.message||""))break}
  S.err=r.error?r.error.message:"";
  if(r.error||!r.data||!r.data.length){S.dr=SAMPLE;S.live=false;return}
  S.live=true;
  S.dr=r.data.map(function(x){var v={};(x.episodes||[]).forEach(function(e){v[e.n]=1});return{id:x.id,t:x.title,g:x.genre||"",eps:x.eps,a:x.color_a,b:x.color_b,v:x.views||0,vids:v,cp:x.cover_path||null,cover:x.cover_path?pubUrl(x.cover_path):null,price:x.price==null?30:x.price,free:x.free_eps==null?10:x.free_eps,o:x.owner_id||null,desc:x.description||"",hot:!!x.is_hot,lk:(x.likes_override!=null?+x.likes_override:+x.likes_count)||0,lko:x.likes_override!=null,cm:+x.comments_count||0}});
+ S.dr.sort(newest);
  loadWeekly();
  loadCC(S.dr.map(function(d){return d.o})).then(function(){var b=$("#by"),d=find(S.sel);if(b&&d)b.innerHTML=byHtml(d)})}
 async function setUser(ses){
