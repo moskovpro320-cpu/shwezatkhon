@@ -109,9 +109,31 @@ function newest(a,b){return(+b.id||0)-(+a.id||0)}
 function find(id){for(var i=0;i<S.dr.length;i++)if(String(S.dr[i].id)===String(id))return S.dr[i]}
 function isAdm(){return !!(SB&&S.me&&S.me.is_admin)}
 function col(c,d){return /^#[0-9a-f]{3,8}$/i.test(c||"")?c:d}
-function bg(d){
- if(d.cover)return"background-color:"+col(d.a,"#3a2a5a")+";background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,6,4,.85)),url('"+encodeURI(d.cover).replace(/['()]/g,escape)+"');background-size:cover;background-position:center";
+function bg(d,gi){
+ if(d.cover&&!gi)return"background-color:"+col(d.a,"#3a2a5a")+";background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,6,4,.85)),url('"+encodeURI(d.cover).replace(/['()]/g,escape)+"');background-size:cover;background-position:center";
  return"background:linear-gradient(160deg,"+col(d.a,"#3a2a5a")+","+col(d.b,"#c06a8a")+" 150%)"}
+/* ===== v31: Cloudinary သက်သာစေရန် – Lazy image loader (transformation/resize လုံးဝမခေါ် – မူလ URL အတိုင်းပဲ) ===== */
+var IMG={ok:{},bad:{},tr:{}},LZ=null,lzT=0;
+function pimgTag(u,eager,cls){
+ if(!u||IMG.bad[u])return"";
+ var ok=!!IMG.ok[u];
+ return'<img class="'+(cls||"pimg")+(ok?" ok":"")+'" alt="" decoding="async" data-u="'+esc(u)+'" '+((ok||eager)?"src":"data-src")+'="'+esc(u)+'">'}
+function lzLoad(im){var u=im.getAttribute("data-src");if(!u)return;im.removeAttribute("data-src");im.src=u}
+function lzScan(){var l=document.querySelectorAll("img[data-src]");for(var i=0;i<l.length;i++){if(LZ)LZ.observe(l[i]);else lzLoad(l[i])}}
+function lzInit(){
+ if("IntersectionObserver"in window)LZ=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){LZ.unobserve(e.target);lzLoad(e.target)}})},{rootMargin:"200px 0px"});
+ try{new MutationObserver(function(){if(lzT)return;lzT=requestAnimationFrame(function(){lzT=0;lzScan()})}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+ lzScan()}
+if(document.body)lzInit();else document.addEventListener("DOMContentLoaded",lzInit);
+document.addEventListener("load",function(e){var im=e.target;if(!im||im.tagName!=="IMG"||!im.classList||!im.classList.contains("pimg"))return;
+ var u=im.getAttribute("data-u");if(u)IMG.ok[u]=1;im.classList.add("ok");var p=im.parentNode;if(p&&p.classList)p.classList.remove("ld")},true);
+document.addEventListener("error",function(e){var im=e.target;if(!im||im.tagName!=="IMG"||!im.classList||!im.classList.contains("pimg"))return;
+ var u=im.getAttribute("data-u");if(!u)return;var p=im.parentNode;
+ /* မရရင် တစ်ကြိမ်ပဲ ပြန်စမ်း – ပြီးရင် Gradient fallback နဲ့ပဲ ပြ (request ထပ်မခေါ်) */
+ if(!IMG.tr[u]){IMG.tr[u]=1;setTimeout(function(){if(im.isConnected&&navigator.onLine!==false){im.removeAttribute("src");im.setAttribute("src",u)}else if(p&&p.classList){p.classList.remove("ld");p.classList.add("fb")}},3500);return}
+ IMG.bad[u]=1;im.style.display="none";if(p&&p.classList){p.classList.remove("ld");p.classList.add("fb")}},true);
+/* ဗီဒီယို ပိတ်/ပြောင်းရင် download ဆက်မဆွဲအောင် ရပ် (Cloudinary bandwidth သက်သာ) – ၅၀၀ms နောက်မှ ဖြုတ်မှ ကြည့်ပြီးနေရာ (resume) သိမ်းပြီးဖြစ်မယ် */
+function killVid(v){try{v.pause()}catch(e){}setTimeout(function(){try{v.removeAttribute("src");v.load()}catch(e){}},500)}
 function isVip(){return!!(S.me&&S.me.is_vip)}
 function locked(d,n){return!(isAdm()||isVip()||d.price<=0||n<=d.free||S.un[d.id+"_"+n])}
 function pubUrl(p){return p?(/^https?:/i.test(p)?p:SB.storage.from(BUCKET).getPublicUrl(p).data.publicUrl):null}
@@ -194,7 +216,8 @@ function parseViews(x){var m=String(x==null?"":x).replace(/[,\s_]/g,"").match(/^
 /* v39: Admin Like Editor – likes (150 / "1.2K") ကို Admin က စိတ်ကြိုက်ပြင်၊ DB မှာသိမ်း၊ လူတိုင်းမြင် */
 function likeBtn(d){return isVE()?'<button class="ledit" type="button" data-a="editlikes" data-v="'+esc(d.id)+'" aria-label="Edit likes" title="Edit likes">♥ '+fmt(d.lk||0)+' ✎</button>':""}
 function likeIcon(d){return isVE()?'<button class="lpen" type="button" data-a="editlikes" data-v="'+esc(d.id)+'" aria-label="Edit likes" title="Edit likes">✎</button>':""}
-function poster(d,tag){return'<div class="poster" style="'+bg(d)+'">'+(tag?'<span class="tag">Hot</span>':"")+"</div>"}
+function poster(d,tag){var u=d.cover,has=!!(u&&!IMG.bad[u]);
+ return'<div class="poster'+(has?(IMG.ok[u]?"":" ld"):" fb")+'" style="'+bg(d,1)+'">'+(has?pimgTag(u)+'<i class="pshade"></i>':"")+(tag?'<span class="tag">Hot</span>':"")+"</div>"}
 function card(d,tag){return'<div class="card" data-a="open" data-v="'+esc(d.id)+'"><div class="cpw">'+poster(d,tag)+'<span class="pvg"></span><span class="pv">▶ '+fmt(d.v||0)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"+'<p class="ct">'+esc(d.t)+"</p></div>"}
 function row(d,n){return'<div class="row" data-a="open" data-v="'+esc(d.id)+'">'+(n?'<span class="rank">'+n+"</span>":"")+poster(d)+'<div class="info"><strong>'+esc(d.t)+'</strong><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+'</div></div><span class="heat">▶ '+fmt(d.v)+"</span>"+likeBtn(d)+editBtn(d)+"</div>"}
 function note(x){return'<p class="note">'+x+"</p>"}
@@ -213,7 +236,7 @@ function heroPick(){
 function heroHtml(){
  var p=heroPick(),h='<div class="hcar"><div class="htrack" id="htrack">';
  p.l.forEach(function(x,i){var d=x.d;
-  var pic=d.cover?'<img class="hpic" alt="" loading="'+(i?"lazy":"eager")+'" decoding="async" src="'+esc(d.cover)+'" onerror="this.style.display=\'none\'">':"";
+  var pic=(d.cover&&!IMG.bad[d.cover])?pimgTag(d.cover,!i,"hpic pimg"):"";
   var fb="background:linear-gradient(160deg,"+col(d.a,"#3a2a5a")+","+col(d.b,"#c06a8a")+" 150%)";
   h+='<div class="hslide" data-a="open" data-v="'+esc(d.id)+'" style="'+fb+'">'+pic+'<div class="hshade"></div><span class="hrk">#'+(i+1)+' TOP</span><div class="meta"><span class="heat">▶ '+t("viewed",fmt(x.v))+(p.mode==="wk"?" · "+t("hero_wk"):"")+'</span><h2>'+esc(d.t)+'</h2><div class="sub">'+esc(d.g)+" · "+t("eps_n",d.eps)+"</div></div></div>"});
  h+='</div><div class="hdots" id="hdots">'+p.l.map(function(x,i){return'<button class="hdot'+(i===0?" on":"")+'" data-a="hgo" data-v="'+i+'" aria-label="'+(i+1)+'"></button>'}).join("")+"</div></div>";
@@ -224,7 +247,9 @@ function heroInit(){
  var n=tr.children.length,pauseUntil=0,raf=0;
  function hold(ms){pauseUntil=Date.now()+ms}
  function idx(){var best=0,bd=1e9;for(var i=0;i<n;i++){var dd=Math.abs(tr.children[i].offsetLeft-tr.scrollLeft);if(dd<bd){bd=dd;best=i}}return best}
- function dots(i){var ds=document.querySelectorAll("#hdots .hdot");for(var k=0;k<ds.length;k++)ds[k].className="hdot"+(k===i?" on":"")}
+ function near(i){for(var k=i;k<=i+1&&k<n;k++){var im=tr.children[k].querySelector("img[data-src]");if(im)lzLoad(im)}}
+  near(0);
+  function dots(i){near(i);var ds=document.querySelectorAll("#hdots .hdot");for(var k=0;k<ds.length;k++)ds[k].className="hdot"+(k===i?" on":"")}
  function goTo(i){try{tr.scrollTo({left:tr.children[i].offsetLeft,behavior:"smooth"})}catch(e){tr.scrollLeft=tr.children[i].offsetLeft}}
  tr.addEventListener("scroll",function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;dots(idx())})},{passive:true});
  /* လက်နဲ့ထိ / ပွတ်ဆွဲနေရင် Auto-slide ရပ် – လက်လွှတ်ပြီး ၆ စက္ကန့်မှ ပြန်စ */
@@ -368,7 +393,7 @@ function settings(){
 function pfGrid(m){
  var L=S.dr.filter(function(d){return d.o===m.id||(m.is_admin&&!d.o)});
  if(!L.length)return note(t("pf_none"));
- return'<div class="pgrid">'+L.map(function(d){return'<div class="pcell" data-a="open" data-v="'+esc(d.id)+'" style="'+bg(d)+'"><span class="pv">▶ '+fmt(d.v||0)+'</span>'+likeBtn(d)+editBtn(d)+'</div>'}).join("")+"</div>"}
+ return'<div class="pgrid">'+L.map(function(d){return'<div class="pcell" data-a="open" data-v="'+esc(d.id)+'" style="'+bg(d,1)+'">'+(d.cover&&!IMG.bad[d.cover]?pimgTag(d.cover)+'<i class="pshade"></i>':"")+'<span class="pv">▶ '+fmt(d.v||0)+'</span>'+likeBtn(d)+editBtn(d)+'</div>'}).join("")+"</div>"}
 function profile(){
  if(!SB)return h3(t("conn_fail"),1)+note(t("conn_note"))+'<button class="btn" data-a="reload">'+t("retry")+"</button>"+langBox();
  if(S.recov)return newPwForm();
@@ -514,7 +539,7 @@ function sheet(){
  var d=find(S.sel);if(!d)return;
  var adm=isAdm()&&S.live,e="";
  for(var n=1;n<=d.eps;n++){var lock=locked(d,n);e+='<div class="ep'+(lock?" lock":"")+(n===S.ep?" cur":"")+(d.vids[n]?" has":"")+'" data-a="ep" data-v="'+n+'">'+(lock?"🔒":"")+n+"</div>"}
- $("#sb").innerHTML=backbar()+"<h2>"+esc(d.t)+'</h2><div class="sub" style="color:var(--mute)">'+esc(d.g)+" · "+t("eps_n",d.eps)+" · "+priceTxt(d)+'</div><div id="by">'+byHtml(d)+'</div>'+(d.desc?'<p class="syn">'+esc(d.desc)+'</p>':"")+'<div class="pwrap"><div id="pl" class="player" style="'+bg(d)+'"></div>'+socHtml(d)+fsHtml(d)+"</div>"+spdBar()+'<div class="eps">'+e+"</div>"+
+ $("#sb").innerHTML=backbar()+"<h2>"+esc(d.t)+'</h2><div class="sub" style="color:var(--mute)">'+esc(d.g)+" · "+t("eps_n",d.eps)+" · "+priceTxt(d)+'</div><div id="by">'+byHtml(d)+'</div>'+(d.desc?'<p class="syn">'+esc(d.desc)+'</p>':"")+'<div class="pwrap"><div id="pl" class="player" style="'+bg(d,!(d.cover&&IMG.ok[d.cover]))+'"></div>'+socHtml(d)+fsHtml(d)+"</div>"+spdBar()+'<div class="eps">'+e+"</div>"+
  admBox(d,adm)+
  '<button class="btn" style="margin:12px 0 0;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line)" data-a="close">'+t("close")+"</button>";
  $("#sheet").className="sheet open"+(S.fs&&S.ep?" fs":"");navSync();socInit(d);admFill(d)}
@@ -876,8 +901,8 @@ function showVideo(d,n,u){
  var pl=$("#pl");
  var pc=$("#pc");if(pc)pc.style.display=u?"flex":"none";
  if(!u){pl.className="player";pl.innerHTML='<div><div style="font-size:40px">⏸</div><b>'+t("ep_title",n)+'</b><div class="sub" style="margin-top:6px">'+t("no_video")+'</div></div>';return}
- pl.className="player v"+(S.fs?(S.fsDir<0?" fsdn":" fsup"):"");S.fsDir=0;pl.innerHTML="";
- var v=document.createElement("video");v.controls=!S.fs;v.playsInline=true;v.setAttribute("playsinline","");v.preload=S.fs?"auto":"metadata";v.src=u;
+ pl.className="player v"+(S.fs?(S.fsDir<0?" fsdn":" fsup"):"");S.fsDir=0;var ov=pl.querySelector("video");if(ov)killVid(ov);pl.innerHTML="";
+ var v=document.createElement("video");v.controls=!S.fs;v.playsInline=true;v.setAttribute("playsinline","");v.preload="metadata";v.src=u;
  v.onerror=function(){toast(t("vid_fail"))};
  v.addEventListener("loadedmetadata",function(){v.playbackRate=S.spd;if(S.fs&&v.videoWidth&&v.videoHeight)v.style.objectFit=v.videoWidth/v.videoHeight<.8?"cover":"contain"});
  v.addEventListener("timeupdate",function(){if(!v.isConnected)return;var f=document.getElementById("fsfill");if(f&&v.duration)f.style.width=(v.currentTime/v.duration*100)+"%"});
@@ -914,7 +939,8 @@ var FIXED_PRICE=30;
 var GENRES=[["အချစ်","Romance"],["ဟာသ","Comedy"],["အက်ရှင်","Action"],["ဒရာမာ","Drama"],["သဘာဝလွန်","Supernatural"],["AI ဇာတ်လမ်း","AI Story"],["ထိတ်လန့်ဖွယ်","Horror"]];
 function genreSel(id){return'<select class="in" id="'+id+'"><option value="" selected>'+esc(t("pick_genre"))+'</option>'+GENRES.map(function(g){return'<option value="'+esc(g[0])+'">'+esc(S.lang==="en"?g[1]:g[0])+'</option>'}).join("")+'</select>'}
 function covPrevBox(id){return'<div class="covpv" id="pv_'+id+'"></div>'}
-function covPrev(id,u){var b=document.getElementById("pv_"+id);if(!b)return;u=String(u||"").trim();
+var _cpT={};function covPrev(id,u){clearTimeout(_cpT[id]);_cpT[id]=setTimeout(function(){covPrev0(id,u)},/^blob:/i.test(String(u||""))?0:700)}
+function covPrev0(id,u){var b=document.getElementById("pv_"+id);if(!b)return;u=String(u||"").trim();
  if(!u||!(/^blob:/i.test(u)||okUrl(u))){b.innerHTML="";return}
  b.innerHTML='<img alt="" src="'+esc(u)+'"><div class="note">'+esc(t("cov_preview"))+'</div>';
  var im=b.querySelector("img");if(im)im.onerror=function(){b.innerHTML='<div class="note">'+esc(t("cov_bad"))+'</div>'}}
@@ -961,7 +987,7 @@ async function playEp(n,ok){var go=S.fsReq;S.fsReq=false;
   if(info.error){toast(info.locked?t("fs_lock",n):t("failed",info.error));showVideo(d,n,null);return}
   u=info.url||u}
  showVideo(d,n,u)}
-function closeSheet(){S.fs=false;S.fsReq=false;S.rsm=null;csClose();$("#sheet").className="sheet";var v=document.querySelector("#pl video");if(v)v.pause();navSync()}
+function closeSheet(){S.fs=false;S.fsReq=false;S.rsm=null;csClose();$("#sheet").className="sheet";var v=document.querySelector("#pl video");if(v)killVid(v);navSync()}
 
 /* ---------- storage helpers ---------- */
 function upl(path,f,cb){
@@ -1190,7 +1216,7 @@ var ACT={
   try{sessionStorage.removeItem("sw_cleaned")}catch(e){}
   toast(t("set_cleared"));
   setTimeout(function(){location.replace(location.pathname+"?r="+Date.now())},800)},
- fsback:function(){var v=fsVid();if(v)v.pause();S.fs=false;S.fsReq=false;csClose();if(isAdm())sheet();else closeSheet()},
+ fsback:function(){var v=fsVid();if(v)killVid(v);S.fs=false;S.fsReq=false;csClose();if(isAdm())sheet();else closeSheet()},
  fsspd:function(){var L=[1,1.25,1.5,2],i=L.indexOf(S.spd);S.spd=L[(i+1)%L.length];try{localStorage.setItem("zsp",String(S.spd))}catch(e){}applySpd()},
  fseps:function(){
   var d=find(S.sel);if(!d)return;

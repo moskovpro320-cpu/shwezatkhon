@@ -46,6 +46,7 @@ html,body{background:#120d0b;margin:0}
  }
 }catch(e){}})();
 </script>
+<link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="manifest" href="manifest.json?v=25">
 <meta name="theme-color" content="#120d0b">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -72,6 +73,14 @@ label.chip{position:relative;overflow:hidden;display:inline-block}
 .hero h2{font-size:22px;line-height:1.5}
 h3{font-size:18px;padding:0 16px 10px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px 20px}
+/* v31: lazy cover images + fallback (Cloudinary usage သက်သာ) */
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:0;transition:opacity .3s ease}
+.pimg.ok{opacity:1}
+.pshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,6,4,.85));pointer-events:none}
+.poster.ld::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.09);animation:pshm 1.1s ease-in-out infinite alternate;pointer-events:none}
+.poster.fb::after{content:"\1F3AC";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;opacity:.5;pointer-events:none}
+.row .poster.fb::after{font-size:18px}
+@keyframes pshm{from{opacity:.15}to{opacity:1}}
 .card{cursor:pointer}
 .poster{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px}
 .poster b{font-weight:700;font-size:13px;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -434,7 +443,7 @@ nav button.on svg{fill:rgba(227,183,101,.3)}
 <script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script>window.supabase||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/supabase-js/2.45.4/umd/supabase.min.js"><\/script>')</script>
 <script src="i18n.js?v=37"></script>
-<script src="app.js?v=45"></script>
+<script src="app.js?v=46"></script>
 
 <script>
 /* v25: Netlify badge ဖျောက် (ပေါ့ပါးတဲ့ ပုံစံ)
